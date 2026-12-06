@@ -77,7 +77,7 @@ git push origin v1.0.0
 ```
 Annotated tags store metadata and a message.
 
-## Instructor demonstration
+## Worked example
 Use a disposable repository. Before each destructive example, inspect status and identify what is at risk. Contrast reset with revert for shared history.
 
 ## Hands-on lab
@@ -105,7 +105,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 100 minutes. **Safety rule:** perform reset and discard exercises only in a disposable practice repository. Never demonstrate destructive commands on a learner's real project.
 
