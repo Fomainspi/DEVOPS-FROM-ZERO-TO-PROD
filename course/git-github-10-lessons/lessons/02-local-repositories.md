@@ -92,7 +92,7 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 90 minutes. **Prerequisite:** Lesson 1 and a working Git installation.
+**Estimated study time:** 90 minutes. **Prerequisite:** Lesson 1 and a working Git installation.
 
 **Prepare**
 - Use a new, empty practice folder. Do not use a real work repository for first-time exercises.
@@ -106,7 +106,7 @@ https://foma.life
 
 A file can be untracked, modified, staged, or committed. These terms describe its relationship to Git, not whether the file exists on disk.
 
-**Instructor demonstration — exact sequence**
+**Worked example — exact sequence**
 ```bash
 mkdir foma-git-lab
 cd foma-git-lab
