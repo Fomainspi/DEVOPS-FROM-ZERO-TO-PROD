@@ -33,17 +33,6 @@ By the end of this lesson, you should be able to:
 - use .gitignore appropriately;
 - recognize why committed secrets must be treated as exposed.
 
-### Suggested session plan
-
-| Activity | Time |
-|---|---:|
-| Concepts and visual explanations | 25 min |
-| Instructor terminal demonstration | 25 min |
-| Guided exercises | 30 min |
-| Independent troubleshooting lab | 20 min |
-| Knowledge review | 10 min |
-| **Total** | **110 min** |
-
 ## 2. Version control: the problem Git solves
 
 Version control is a way to record changes to files over time. It helps a team understand what changed, when it changed, who recorded it, and how to return to an earlier state.
