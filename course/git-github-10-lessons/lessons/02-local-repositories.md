@@ -58,7 +58,7 @@ git status
 ## 2.5 Understand .git
 The `.git` directory stores repository configuration, references, objects, and metadata. Deleting it removes local Git history and configuration even if ordinary project files remain.
 
-## Instructor demonstration
+## Worked example
 Create a repository live. Pause after each command and ask learners to predict the next `git status`. Demonstrate untracked versus staged files.
 
 ## Hands-on lab
@@ -90,7 +90,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 90 minutes. **Prerequisite:** Lesson 1 and a working Git installation.
 
