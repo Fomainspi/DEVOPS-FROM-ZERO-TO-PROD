@@ -87,3 +87,74 @@ Create a project board with at least five issues, labels, owners, and acceptance
 **William Foma — DevOps Trainer**  
 https://foma.life  
 #foma.life
+
+
+## Instructor preparation and lesson delivery
+
+**Suggested duration:** 90 minutes. **Prerequisite:** access to a GitHub repository. Project board features and branch protection options can vary by account plan and organization policy; demonstrate only controls visible in the training repository.
+
+**Teach issue quality**
+An issue is a record of work, not just a short title. A useful issue answers:
+- What problem or opportunity is being addressed?
+- What behavior is expected?
+- What is happening now, if reporting a bug?
+- What conditions prove the work is complete?
+- Is there a screenshot, log, or reproduction step that helps?
+
+**Instructor demonstration — create an issue**
+1. Open the repository's **Issues** tab.
+2. Choose **New issue**.
+3. Enter a specific title such as `Validate empty email address`.
+4. Describe the current behavior and expected behavior.
+5. Add acceptance criteria as a checklist.
+6. Create the issue.
+7. Add a label and assignee if those controls are available.
+
+Explain labels categorize work; assignees identify responsibility; milestones group work toward a release; Projects provide a view of work items. A project board is an organizational aid, not a replacement for clear issue descriptions.
+
+**Example acceptance criteria**
+- Empty email is rejected.
+- Invalid email format is rejected.
+- A useful error message is displayed.
+- Valid email continues through the intended flow.
+
+**Demonstrate a simple workflow**
+Create or use columns named Todo, In Progress, In Review, and Done. Explain the entry and exit condition for each:
+- Todo: accepted work not yet started.
+- In Progress: an owner is actively working on it.
+- In Review: a pull request is ready for review or checks.
+- Done: acceptance criteria are met and the change is integrated.
+
+**Repository access and least privilege**
+Explain that permissions should match the work required. Read access allows viewing and cloning; write access allows pushing changes; maintain/admin capabilities can change repository settings and access. Exact permission labels depend on whether the repository belongs to a personal account or an organization. Do not grant administrative access just for convenience.
+
+**Secrets: exact distinction**
+A `.gitignore` rule prevents matching untracked files from being added accidentally. It does not remove a file already tracked by Git, and it does not erase secrets from history. If a credential has been committed or exposed, revoke/rotate it first. Then remove it from the repository and assess history and downstream copies. A private repository does not make committed credentials safe.
+
+Example `.gitignore`:
+```gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.venv/
+node_modules/
+```
+Explain each pattern. `.env` and `.env.*` ignore environment files; the exception keeps the safe example file; `*.pem` and `*.key` ignore common key file extensions; the directory rules ignore common generated/dependency folders. Project requirements may require additional entries.
+
+**Demonstrate that ignore does not untrack**
+If a file is already tracked, adding it to `.gitignore` does not stop Git tracking it. In a disposable repo, demonstrate:
+```bash
+git ls-files .env
+git rm --cached .env
+git status
+```
+Only use this if `.env` is actually tracked. `git rm --cached` removes it from the index but leaves the local file. It does not revoke an exposed credential or erase past commits.
+
+**Lab and expected evidence**
+Learners create two issues with acceptance criteria, apply labels, assign owners where available, add them to a project view if available, and add a `.gitignore` file. They submit issue links and the contents of the ignore file, with no secrets.
+
+**Assessment**
+Ask: “Does adding a leaked token to .gitignore make the token safe?” Correct answer: no; revoke or rotate it immediately. Ask learners to explain why least privilege reduces the impact of mistakes and compromised accounts.
