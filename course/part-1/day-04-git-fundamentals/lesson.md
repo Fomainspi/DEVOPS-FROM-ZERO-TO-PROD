@@ -1,640 +1,1119 @@
-# DEVOPS FROM ZERO TO PRODUCTION
-## PART 1 — DEVOPS & LINUX FOUNDATION
 # DAY 4 — GIT FUNDAMENTALS
+## Version Control, Local Repositories, Branching, Merging and Recovery
 
-**Foundation of Mastering Automation (FOMA)**  
-**William Foma — DevOps Trainer**  
-**https://foma.life**
+**Program:** DevOps From Zero to Production — Part 1  
+**Training provider:** Foundation of Mastering Automation (FOMA)  
+**Trainer:** William Foma  
+**Website:** https://foma.life
 
-> **Course principle:** Version control is the safety net of modern engineering. Every change should be traceable, reviewable and recoverable.
+> **FOMA learning principle:** Understand the state of your files before changing it. Every meaningful change should be traceable, reviewable and recoverable.
 
-## 1. Day 4 Mission
+## 1. Day 4 overview
 
-Day 4 introduces Git, the foundation of modern source control and a critical component of DevOps and CI/CD.
+Day 4 focuses on Git itself: the distributed version-control system used to record and manage project history. Day 5 covers GitHub and team collaboration.
 
-By the end of this lesson you should be able to:
+### Learning outcomes
 
-- explain Git and distributed version control;
-- understand the working tree, staging area and repository;
+By the end of this lesson, you should be able to:
+
+- explain version control and distributed version control;
+- distinguish Git from GitHub;
+- install and configure Git;
 - initialize and clone repositories;
-- create meaningful commits;
-- inspect history and differences;
-- create and switch branches;
-- merge branches;
-- resolve basic merge conflicts;
-- work with remotes and GitHub;
-- understand pull/fetch/push;
-- use `.gitignore`;
-- avoid committing secrets;
-- connect Git workflows to CI/CD.
+- explain the working tree, index (staging area), commits and HEAD;
+- stage, commit and inspect changes;
+- write useful commit messages;
+- inspect history, diffs, files and authorship;
+- create, rename, switch and delete branches;
+- understand fast-forward and three-way merges;
+- resolve and abort merge conflicts;
+- undo changes safely with restore, reset and revert;
+- temporarily shelve work with stash;
+- use tags and semantic version numbers;
+- use .gitignore appropriately;
+- recognize why committed secrets must be treated as exposed.
 
-![Git workflow](./illustrations/git-workflow.svg)
+### Suggested session plan
 
-## 2. What Is Git?
+| Activity | Time |
+|---|---:|
+| Concepts and visual explanations | 25 min |
+| Instructor terminal demonstration | 25 min |
+| Guided exercises | 30 min |
+| Independent troubleshooting lab | 20 min |
+| Knowledge review | 10 min |
+| **Total** | **110 min** |
 
-Git is a **distributed version control system**.
+## 2. Version control: the problem Git solves
 
-It records changes to files so engineers can:
+Version control is a way to record changes to files over time. It helps a team understand what changed, when it changed, who recorded it, and how to return to an earlier state.
 
-- track history;
-- collaborate;
-- create isolated branches;
-- review changes;
-- recover previous states;
-- connect source code to automated pipelines.
+Consider a developer who manually saves multiple copies:
 
-Git is installed locally. GitHub is a hosted collaboration platform that can store Git repositories and provide pull requests, issues, Actions and other workflows.
+\`\`\`text
+website/
+├── website-final/
+├── website-final-new/
+├── website-final-v2/
+└── website-final-really-final/
+\`\`\`
 
-> **Remember:** Git and GitHub are not the same thing.
+This approach becomes confusing. Which copy is correct? Which one contains the login fix? Who changed the navigation menu?
 
-## 3. The Git Mental Model
+A version-control system records a history instead of relying on manually named copies.
 
-The basic workflow is:
+### Illustration: project history
 
-```text
-WORKING DIRECTORY
-      ↓ git add
-STAGING AREA
-      ↓ git commit
-LOCAL REPOSITORY
-      ↓ git push
-REMOTE REPOSITORY (GitHub)
-```
+\`\`\`text
+Initial website
+     |
+     v
+Add login page
+     |
+     v
+Fix navigation
+     |
+     v
+Add contact page
+     |
+     v
+Release 1.0
+\`\`\`
 
-The three local areas are essential:
+Each point represents a recorded state in the project's development.
 
-| Area | Purpose |
+### Version-control approaches
+
+**Centralized version control (CVCS):** A central server stores the main repository. Developers work with that central service.
+
+\`\`\`text
+          CENTRAL SERVER
+          /     |     \\\\
+       Dev A  Dev B  Dev C
+\`\`\`
+
+**Distributed version control (DVCS):** Each developer has a local repository containing the project history. Git is a distributed version-control system.
+
+\`\`\`text
+          SHARED REMOTE
+          /     |     \\\\
+         /      |      \\\\
+      Dev A   Dev B   Dev C
+      local   local   local
+      repo    repo    repo
+\`\`\`
+
+A developer can commit and inspect local history without being connected to GitHub.
+
+## 3. Git and GitHub are different
+
+**Git** is version-control software. It records changes and manages repository history.
+
+**GitHub** is a hosting and collaboration platform built around Git repositories. It adds features such as Pull Requests, Issues, reviews and GitHub Actions.
+
+| Git | GitHub |
 |---|---|
-| Working directory | Files you are editing |
-| Staging area | Changes selected for the next commit |
-| Repository | Committed project history |
+| Version-control software | Repository hosting and collaboration platform |
+| Runs locally | Cloud service accessed over a network |
+| Tracks commits and branches | Hosts remote repositories |
+| Works offline for local operations | Enables remote collaboration and automation |
 
-## 4. Initialize a Repository
+Git does not require GitHub. Other Git hosting services exist, and teams can run their own Git servers.
+
+### Where Git fits in DevOps
+
+\`\`\`text
+Developer changes source code
+             |
+             v
+          Git commit
+             |
+             v
+   Shared repository / GitHub
+             |
+             v
+      CI/CD automation
+             |
+             v
+     Build, test and scan
+             |
+             v
+       Release / deploy
+\`\`\`
+
+Git is an important foundation for CI/CD and GitOps. The automation and GitHub-specific workflow are explored further on Day 5 and later CI/CD days.
+
+## 4. Install and configure Git
+
+Check whether Git is installed:
+
+\`\`\`bash
+git --version
+\`\`\`
+
+On Ubuntu or Debian:
+
+\`\`\`bash
+sudo apt update
+sudo apt install git -y
+\`\`\`
+
+Configure the name and email recorded in your commits:
+
+\`\`\`bash
+git config --global user.name "Student One"
+git config --global user.email "student@example.com"
+\`\`\`
+
+Inspect configuration:
+
+\`\`\`bash
+git config --global --list
+git config --list
+\`\`\`
+
+**What does --global mean?** It applies the setting to repositories used by the current operating-system user. A repository-specific setting can override it.
+
+The configured name and email are commit metadata. They do not authenticate you to GitHub.
+
+## 5. Create a local repository
+
+A repository (repo) is a project managed by Git. Git's internal data is stored in a hidden directory named .git.
 
 Create a project:
 
-```bash
+\`\`\`bash
 mkdir foma-git-lab
 cd foma-git-lab
-```
-
-Initialize:
-
-```bash
 git init
-```
+\`\`\`
 
-Check:
+Inspect hidden files:
 
-```bash
+\`\`\`bash
+ls -la
+\`\`\`
+
+You should see the .git directory.
+
+### Create project files
+
+\`\`\`bash
+mkdir src docs
+touch README.md src/app.py docs/notes.md
+\`\`\`
+
+Check the state:
+
+\`\`\`bash
 git status
-```
+\`\`\`
 
-Configure identity if needed:
+New files are reported as **untracked**. Git can see them, but they have not yet been added to the index.
 
-```bash
-git config --global user.name "William Foma"
-git config --global user.email "your-email@example.com"
-```
+### Clone an existing repository
 
-Verify:
+Cloning creates a local copy of a remote repository, including its history:
 
-```bash
-git config --global --list
-```
+\`\`\`bash
+git clone https://github.com/OWNER/REPOSITORY.git
+cd REPOSITORY
+\`\`\`
 
-## 5. Make Your First Commit
+Day 5 covers publishing and collaborating with a GitHub-hosted remote in detail.
 
-Create a file:
+## 6. The three local areas in Git
 
-```bash
+The most important mental model is the relationship between the working tree, staging area and local repository.
+
+\`\`\`text
++---------------------------+
+|      WORKING TREE         |
+|  Files you edit and save  |
++---------------------------+
+              |
+          git add
+              |
+              v
++---------------------------+
+|       STAGING AREA        |
+|  Changes selected for     |
+|      the next commit      |
++---------------------------+
+              |
+        git commit
+              |
+              v
++---------------------------+
+|     LOCAL REPOSITORY      |
+|  Recorded project history |
++---------------------------+
+\`\`\`
+
+### Working tree
+
+This is the checked-out project on which you work. You edit files here.
+
+### Staging area (index)
+
+The staging area records the exact content selected for the next commit. You can stage some files while leaving other changes unstaged.
+
+### Local repository
+
+A commit records the staged snapshot in the repository history. A commit does not automatically upload anything to GitHub.
+
+### Demonstration
+
+\`\`\`bash
 echo "# FOMA Git Lab" > README.md
-```
+echo "print('Hello FOMA')" > app.py
 
-Inspect:
-
-```bash
 git status
-git diff
-```
-
-Stage:
-
-```bash
 git add README.md
-```
+git status
+git add app.py
+git status
+git commit -m "Create initial project files"
+git status
+\`\`\`
 
-Commit:
+Observe how the file states change after each command.
 
-```bash
-git commit -m "Initial commit"
-```
+### File states
 
-Verify:
+| State | Explanation |
+|---|---|
+| Untracked | Git is not tracking the new file |
+| Unmodified | Tracked file matches the index |
+| Modified | Tracked file has unstaged changes |
+| Staged | Index contains changes selected for the next commit |
 
-```bash
-git log --oneline
-```
+## 7. Stage and commit changes
 
-> **Professional habit:** A commit message should describe the change, not the emotion. Prefer `Add health-check script` over `stuff`.
+Stage one file:
 
-## 6. Inspect Changes
+\`\`\`bash
+git add README.md
+\`\`\`
 
-Working-tree differences:
+Stage all changes under the current directory:
 
-```bash
-git diff
-```
+\`\`\`bash
+git add .
+\`\`\`
 
-Staged differences:
+Check what is staged:
 
-```bash
+\`\`\`bash
+git status
 git diff --staged
-```
+\`\`\`
 
-History:
+Create a commit:
 
-```bash
-git log
-git log --oneline
-```
+\`\`\`bash
+git commit -m "docs: add project README"
+\`\`\`
 
-Show one commit:
+A commit is a recorded snapshot, with metadata such as an identifier, author, date, message and parent commit(s).
 
-```bash
-git show <commit-hash>
-```
+### Write meaningful commit messages
 
-This gives you an audit trail of how the project evolved.
+Prefer messages that describe the change:
 
-## 7. Branches
+\`\`\`text
+feat: add user login
+fix: handle missing configuration
+docs: explain local setup
+test: add health-check tests
+refactor: simplify validation
+\`\`\`
 
-Branches let you develop changes independently.
+Avoid vague messages such as update, stuff or final.
 
-Create a branch:
+Small, focused commits are easier to review and troubleshoot.
 
-```bash
-git switch -c feature/hello
-```
+## 8. Inspect changes before committing
 
-List branches:
+### git status
 
-```bash
-git branch
-```
+\`\`\`bash
+git status
+\`\`\`
 
-Switch branches:
+Shows the current branch and the state of files.
 
-```bash
-git switch main
-```
+### git diff
 
-Modern Git prefers `git switch` for branch navigation.
+\`\`\`bash
+git diff
+\`\`\`
 
-Older syntax you may still encounter:
+Shows unstaged changes compared with the index.
 
-```bash
-git checkout main
-```
+### git diff --staged
 
-## 8. Work on a Feature
+\`\`\`bash
+git diff --staged
+\`\`\`
 
-On your feature branch:
+Shows staged changes compared with the current commit.
 
-```bash
-echo "Hello from the feature branch" >> README.md
+### git show
+
+\`\`\`bash
+git show
+git show COMMIT_ID
+git show --stat COMMIT_ID
+\`\`\`
+
+Shows a commit and its changes.
+
+### Demonstration
+
+\`\`\`bash
+echo "Day 4: Git fundamentals" >> README.md
+git diff
 git add README.md
-git commit -m "Add feature greeting"
-```
+git diff
+git diff --staged
+git status
+\`\`\`
+
+Before committing, inspect the staged diff. This helps prevent unrelated or sensitive changes from entering a commit.
+
+## 9. Understand commit history and HEAD
+
+A commit normally points to its parent commit. This creates a history of project snapshots.
+
+\`\`\`text
+A -------- B -------- C
+Initial    Add login  Fix login
+\`\`\`
 
 View history:
 
-```bash
-git log --oneline --decorate --graph --all
-```
+\`\`\`bash
+git log
+git log --oneline
+git log --oneline --decorate
+git show HEAD
+\`\`\`
 
-The feature branch can now be reviewed before it is integrated into `main`.
-
-## 9. Merge Changes
-
-Switch to main:
-
-```bash
-git switch main
-```
-
-Merge:
-
-```bash
-git merge feature/hello
-```
-
-Verify:
-
-```bash
-git log --oneline --graph --all
-```
-
-Delete the merged local branch when appropriate:
-
-```bash
-git branch -d feature/hello
-```
-
-## 10. Merge Conflicts
-
-A conflict happens when Git cannot safely combine competing changes.
-
-Check:
-
-```bash
-git status
-```
-
-A conflicted file may contain:
-
-```text
-<<<<<<< HEAD
-version from main
-=======
-version from feature
->>>>>>> feature/hello
-```
-
-Resolve the file by choosing or combining the correct content.
-
-Then:
-
-```bash
-git add <resolved-file>
-git commit
-```
-
-> **Important:** Do not blindly choose one side. Understand the intended behavior before resolving a conflict.
-
-## 11. Remote Repositories and GitHub
-
-Add a remote:
-
-```bash
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-```
-
-Verify:
-
-```bash
-git remote -v
-```
-
-Push the current branch:
-
-```bash
-git push -u origin main
-```
-
-After the upstream relationship exists:
-
-```bash
-git push
-```
-
-## 12. Clone, Fetch and Pull
-
-Clone a repository:
-
-```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-```
-
-Fetch remote information without changing your working branch:
-
-```bash
-git fetch
-```
-
-Pull and integrate remote changes:
-
-```bash
-git pull
-```
-
-Conceptually:
-
-```text
-git fetch  → download remote information
-git pull   → fetch + integrate changes
-git push   → upload local commits
-```
-
-## 13. Pull Requests
-
-A Pull Request (PR) is a collaboration and review mechanism commonly used on GitHub.
-
-Typical workflow:
-
-```text
-ISSUE / TASK
-    ↓
-FEATURE BRANCH
-    ↓
-COMMITS
-    ↓
-PUSH
-    ↓
-PULL REQUEST
-    ↓
-REVIEW
-    ↓
-CI CHECKS
-    ↓
-MERGE
-    ↓
-DEPLOYMENT
-```
-
-A good PR should explain:
-
-- what changed;
-- why it changed;
-- how it was tested;
-- known risks;
-- any deployment considerations.
-
-## 14. .gitignore
-
-Use `.gitignore` to exclude files that should not be versioned.
+**HEAD** identifies the current checkout. In ordinary branch-based work, HEAD points to the current branch, which in turn points to a commit.
 
 Example:
 
-```gitignore
+\`\`\`text
+HEAD -> main
+\`\`\`
+
+This says the current checkout is the main branch.
+
+A detached HEAD occurs when you check out a commit directly rather than a branch. You can inspect that state, but commits made there are not automatically attached to a named branch.
+
+### Inspect line history
+
+\`\`\`bash
+git blame README.md
+\`\`\`
+
+This annotates lines with the commit and author information associated with the current file content.
+
+### Read a graphical history
+
+\`\`\`bash
+git log --oneline --decorate --graph --all
+\`\`\`
+
+- \`--oneline\`: compact commit display.
+- \`--decorate\`: branch and tag labels.
+- \`--graph\`: draw branch and merge structure.
+- \`--all\`: include history reachable from all references.
+
+## 10. Branching
+
+A branch is a movable reference to a commit. Branches allow developers to develop features or fixes independently.
+
+### Illustration
+
+\`\`\`text
+                  C---D  feature/login
+                 /
+A---B-----------+
+     \\\\
+      E                 main
+\`\`\`
+
+The feature branch and main share an earlier commit, then develop separately.
+
+### List branches
+
+\`\`\`bash
+git branch
+git branch --all
+\`\`\`
+
+### Create a branch
+
+\`\`\`bash
+git branch feature/login
+\`\`\`
+
+This creates a branch but does not switch to it.
+
+### Switch branches
+
+\`\`\`bash
+git switch feature/login
+\`\`\`
+
+### Create and switch in one step
+
+\`\`\`bash
+git switch -c feature/about-page
+\`\`\`
+
+### Rename a branch
+
+Rename the current branch:
+
+\`\`\`bash
+git branch -m feature/about
+\`\`\`
+
+Rename another branch:
+
+\`\`\`bash
+git branch -m old-name new-name
+\`\`\`
+
+### Delete a branch
+
+Delete a branch that has been merged:
+
+\`\`\`bash
+git branch -d feature/about-page
+\`\`\`
+
+Force deletion:
+
+\`\`\`bash
+git branch -D feature/about-page
+\`\`\`
+
+Use force deletion only when you understand that unmerged work may be lost from normal branch references.
+
+### Main and master
+
+Historically, Git commonly initialized repositories with the name master. Many platforms now use main as the default branch. These are ordinary branch names, not different Git technologies.
+
+## 11. Work on an independent feature branch
+
+Start from your main branch:
+
+\`\`\`bash
+git switch main
+git switch -c feature/health-check
+\`\`\`
+
+Create a file and commit it:
+
+\`\`\`bash
+mkdir -p scripts
+cat > scripts/health-check.sh <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "Checking local system..."
+uptime
+df -h /
+EOF
+
+git add scripts/health-check.sh
+git commit -m "feat: add basic system health check"
+\`\`\`
+
+Inspect the branch history:
+
+\`\`\`bash
+git log --oneline --decorate --graph --all
+\`\`\`
+
+Switch back to main:
+
+\`\`\`bash
+git switch main
+\`\`\`
+
+If the new file was created only on the feature branch and was not merged, it will not be present in the main branch's working tree.
+
+Switch back:
+
+\`\`\`bash
+git switch feature/health-check
+\`\`\`
+
+This demonstrates how branches isolate work.
+
+## 12. Merge branches
+
+Merging integrates the history and changes of one branch into another.
+
+The branch you have checked out is normally the target branch.
+
+\`\`\`bash
+git switch main
+git merge feature/health-check
+\`\`\`
+
+### Fast-forward merge
+
+If the target branch has not advanced since the feature branch split, Git may simply move the target branch reference forward.
+
+Before:
+
+\`\`\`text
+A---B  main
+     \\\\
+      C---D  feature
+\`\`\`
+
+After:
+
+\`\`\`text
+A---B---C---D  main
+\`\`\`
+
+No separate merge commit is needed.
+
+### Three-way merge
+
+If both branches have moved forward from a common ancestor, Git uses the common ancestor and the two branch tips to combine the changes.
+
+Before:
+
+\`\`\`text
+      C---D  feature
+     /
+A---B
+     \\\\
+      E     main
+\`\`\`
+
+A successful merge can create a merge commit:
+
+\`\`\`text
+      C---D
+     /     \\\\
+A---B       M  main
+     \\     /
+      E----
+\`\`\`
+
+The merge commit has two parents, preserving both lines of history.
+
+### Inspect the result
+
+\`\`\`bash
+git log --oneline --graph --decorate --all
+git show --stat HEAD
+\`\`\`
+
+## 13. Merge conflicts
+
+A merge conflict occurs when Git cannot automatically combine changes. A common example is when two branches modify overlapping lines in the same file.
+
+### Reproduce a conflict
+
+Start with a repository containing introduction.txt and commit it on main:
+
+\`\`\`bash
+git switch main
+echo "Welcome to the FOMA platform." > introduction.txt
+git add introduction.txt
+git commit -m "docs: add introduction"
+\`\`\`
+
+Create a feature branch:
+
+\`\`\`bash
+git switch -c feature/about-intro
+echo "Welcome to the FOMA Cloud Engineering platform." > introduction.txt
+git add introduction.txt
+git commit -m "docs: update introduction on feature branch"
+\`\`\`
+
+Return to main and make a different change to the same line:
+
+\`\`\`bash
+git switch main
+echo "Welcome to the FOMA DevOps platform." > introduction.txt
+git add introduction.txt
+git commit -m "docs: update introduction on main"
+\`\`\`
+
+Attempt the merge:
+
+\`\`\`bash
+git merge feature/about-intro
+\`\`\`
+
+Git should report a conflict because both branches changed the same line differently.
+
+### Understand conflict markers
+
+A conflicted file may contain:
+
+\`\`\`text
+<<<<<<< HEAD
+Welcome to the FOMA DevOps platform.
+=======
+Welcome to the FOMA Cloud Engineering platform.
+>>>>>>> feature/about-intro
+\`\`\`
+
+- \`<<<<<<< HEAD\`: beginning of the current branch's version.
+- \`=======\`: separator.
+- \`>>>>>>> feature/about-intro\`: end of the incoming branch's version.
+
+These are temporary conflict markers, not valid final content.
+
+### Resolve the conflict
+
+Discuss the intended result. For example, choose:
+
+\`\`\`text
+Welcome to the FOMA DevOps and Cloud Engineering platform.
+\`\`\`
+
+Edit the file, remove all markers, then:
+
+\`\`\`bash
+git add introduction.txt
+git commit -m "merge: resolve introduction conflict"
+\`\`\`
+
+Verify:
+
+\`\`\`bash
+git status
+git log --oneline --graph --decorate --all
+\`\`\`
+
+**Professional rule:** Never choose ours or theirs blindly. Understand the desired behavior and test the resolved result.
+
+### Abort an in-progress merge
+
+If you decide not to continue the merge:
+
+\`\`\`bash
+git merge --abort
+\`\`\`
+
+This attempts to return the working tree and index to the state before the merge began.
+
+## 14. Undo and recovery operations
+
+Different commands undo different kinds of changes. Understand the state before choosing a command.
+
+### Restore unstaged changes
+
+Discard unstaged changes in a tracked file:
+
+\`\`\`bash
+git restore app.py
+\`\`\`
+
+This can discard work. Do not run it when you need to preserve those edits.
+
+### Unstage a file
+
+\`\`\`bash
+git restore --staged app.py
+\`\`\`
+
+This removes the file from the staging area but keeps its working-tree changes.
+
+### Reset
+
+Reset moves the current branch reference to a target commit and updates the index and working tree depending on the selected mode.
+
+**Soft reset:** moves the branch but keeps changes staged.
+
+\`\`\`bash
+git reset --soft HEAD~1
+\`\`\`
+
+**Mixed reset (default):** moves the branch and unstages the changes, keeping them in the working tree.
+
+\`\`\`bash
+git reset --mixed HEAD~1
+\`\`\`
+
+**Hard reset:** moves the branch and makes the index and working tree match the target commit.
+
+\`\`\`bash
+git reset --hard HEAD~1
+\`\`\`
+
+> **Danger:** A hard reset can discard uncommitted work. Do not use it casually, and do not rewrite shared branch history without coordinating with the team.
+
+### Revert a commit
+
+git revert creates a new commit that reverses the changes introduced by an earlier commit.
+
+\`\`\`bash
+git revert COMMIT_ID
+\`\`\`
+
+This is commonly preferred for undoing changes already shared with other people because it preserves the existing history.
+
+### Reset versus revert
+
+| Reset | Revert |
+|---|---|
+| Moves a branch reference | Creates a new reversing commit |
+| Can rewrite local history | Preserves the existing commit history |
+| Useful for local cleanup | Often safer for shared history |
+| Can discard work depending on mode | May require conflict resolution |
+
+### Stash unfinished work
+
+Stash temporarily shelves tracked working-tree changes so you can switch tasks without making an incomplete commit.
+
+\`\`\`bash
+git stash
+git stash list
+git stash apply
+git stash pop
+git stash drop
+\`\`\`
+
+- stash apply restores changes and keeps the stash entry.
+- stash pop restores changes and removes the stash entry if successful.
+
+## 15. Tags and release versions
+
+A tag gives a name to a particular commit. Teams commonly use tags to identify releases.
+
+Create an annotated tag:
+
+\`\`\`bash
+git tag -a v1.0.0 -m "First FOMA lab release"
+\`\`\`
+
+List tags:
+
+\`\`\`bash
+git tag
+\`\`\`
+
+Inspect a tag:
+
+\`\`\`bash
+git show v1.0.0
+\`\`\`
+
+Push a tag to a remote:
+
+\`\`\`bash
+git push origin v1.0.0
+\`\`\`
+
+Push all local tags:
+
+\`\`\`bash
+git push origin --tags
+\`\`\`
+
+### Semantic versioning
+
+A widely used convention is:
+
+\`\`\`text
+MAJOR.MINOR.PATCH
+  2  .  4  .  3
+\`\`\`
+
+- MAJOR: incompatible changes.
+- MINOR: new backward-compatible functionality.
+- PATCH: backward-compatible fixes.
+
+Example: 1.0.0 → 1.1.0 adds a compatible feature; 1.1.1 fixes a bug; 2.0.0 introduces a breaking change.
+
+## 16. .gitignore and repository hygiene
+
+A .gitignore file specifies patterns for untracked files that Git should ignore.
+
+Example:
+
+\`\`\`gitignore
+# Environment variables and local secrets
 .env
-*.log
+.env.*
+!.env.example
+
+# Dependencies
 node_modules/
+
+# Python
 __pycache__/
 *.pyc
+.venv/
+
+# Logs and local files
+*.log
 .DS_Store
 Thumbs.db
-```
 
-Do not use `.gitignore` as a security strategy for secrets that were already committed. Once a secret enters Git history, treat it as exposed and rotate it.
+# Terraform local state
+.terraform/
+*.tfstate
+*.tfstate.*
+\`\`\`
 
-## 15. Git and Secrets
+Create or edit the file:
+
+\`\`\`bash
+vim .gitignore
+git status
+\`\`\`
+
+**Important:** .gitignore does not remove a file already tracked by Git. To stop tracking a file while keeping it locally:
+
+\`\`\`bash
+git rm --cached .env
+git commit -m "chore: stop tracking local environment file"
+\`\`\`
+
+A secret that has been committed must be treated as exposed. Rotate or revoke it immediately, investigate access, and follow an approved process to clean repository history if needed. Removing the latest copy alone does not remove earlier copies from history or other clones.
+
+## 17. Git security fundamentals
 
 Never commit:
 
 - cloud access keys;
 - passwords;
-- private keys;
 - API tokens;
+- private keys;
 - production credentials;
 - database passwords.
 
-Before committing:
+Use environment variables and approved secret managers. Before committing, inspect:
 
-```bash
+\`\`\`bash
 git status
 git diff --staged
-```
+\`\`\`
 
-If a secret is accidentally committed:
+For sensitive repositories, use secret scanning and access controls. Repository visibility does not eliminate the need to protect credentials.
 
-1. revoke/rotate it immediately;
-2. investigate where it was exposed;
-3. remove it from the repository/history using an appropriate history-rewrite procedure;
-4. add preventive secret scanning.
+## 18. Hands-on lab — FOMA local Git workflow
 
-> **DevSecOps connection:** Source control is part of the security boundary.
+### Objective
 
-## 16. Common Git Commands
+Build a local project, record commits, develop a feature branch, create a merge conflict, resolve it, and create a release tag.
 
-| Command | Purpose |
-|---|---|
-| `git status` | Show current state |
-| `git add` | Stage changes |
-| `git commit` | Save staged changes |
-| `git log` | View history |
-| `git diff` | View unstaged changes |
-| `git diff --staged` | View staged changes |
-| `git branch` | List/create branch information |
-| `git switch` | Change branches |
-| `git merge` | Combine branches |
-| `git clone` | Copy a remote repository |
-| `git fetch` | Download remote references |
-| `git pull` | Fetch and integrate |
-| `git push` | Upload commits |
-| `git remote -v` | Show remotes |
-| `git show` | Inspect a commit |
+### Step 1 — Create the project
 
-## 17. Safe Recovery Concepts
-
-Git provides several different recovery mechanisms.
-
-### Revert
-
-Creates a new commit that reverses an earlier commit:
-
-```bash
-git revert <commit>
-```
-
-This is usually appropriate for changes that have already been shared.
-
-### Reset
-
-Moves the current branch reference and can change staging/working state depending on the mode.
-
-```bash
-git reset --soft HEAD~1
-git reset --mixed HEAD~1
-```
-
-Use destructive reset modes carefully, especially on shared branches.
-
-### Stash
-
-Temporarily stores uncommitted changes:
-
-```bash
-git stash
-git switch main
-git stash pop
-```
-
-> **Rule:** Understand the difference between revert and reset before using either in production repositories.
-
-## 18. Hands-On Lab — FOMA Git Workflow
-
-Create:
-
-```bash
-mkdir foma-git-lab
-cd foma-git-lab
+\`\`\`bash
+mkdir foma-git-day4
+cd foma-git-day4
 git init
-```
+\`\`\`
 
-Create three files:
+### Step 2 — Create files
 
-```bash
-printf '# FOMA Git Lab\n' > README.md
-printf 'print("Hello FOMA")\n' > app.py
-printf '.env\n*.log\n' > .gitignore
-```
+\`\`\`bash
+mkdir src docs
+echo "# FOMA Day 4 Git Lab" > README.md
+echo "print('Hello FOMA')" > src/app.py
+echo "Local Git practice" > docs/notes.md
+\`\`\`
 
-Stage and commit:
+### Step 3 — Stage and commit
 
-```bash
+\`\`\`bash
+git status
 git add .
-git commit -m "Initialize FOMA Git lab"
-```
+git diff --staged
+git commit -m "chore: initialize Git training project"
+\`\`\`
 
-Create a feature:
+### Step 4 — Create a feature branch
 
-```bash
-git switch -c feature/hello
-printf '\nHello from feature branch\n' >> README.md
+\`\`\`bash
+git switch -c feature/health-check
+echo "Health-check feature" >> README.md
 git add README.md
-git commit -m "Add feature greeting"
-```
+git commit -m "feat: document health-check feature"
+\`\`\`
 
-Merge:
+### Step 5 — Change main independently
 
-```bash
+\`\`\`bash
 git switch main
-git merge feature/hello
-```
+echo "Main branch update" >> README.md
+git add README.md
+git commit -m "docs: update main branch README"
+\`\`\`
 
-Inspect:
+### Step 6 — Merge and resolve
 
-```bash
-git log --oneline --graph --all
+\`\`\`bash
+git merge feature/health-check
+\`\`\`
+
+If the changes overlap, inspect the conflict, edit the file, remove markers and complete the merge:
+
+\`\`\`bash
 git status
-```
+# Edit README.md to resolve the conflict
+git add README.md
+git commit -m "merge: resolve README conflict"
+\`\`\`
 
-## 19. Practice Challenge
+### Step 7 — Inspect history and tag
 
-Complete the following:
-
-1. Create a new project called `devops-git-practice`.
-2. Initialize Git.
-3. Create `README.md`, `app.sh` and `.gitignore`.
-4. Add and commit them.
-5. Create `feature/health-check`.
-6. Add a system health-check section to README.
-7. Commit the change.
-8. Merge the feature branch into main.
-9. Add a `.env` entry to `.gitignore`.
-10. Add a remote repository on GitHub.
-11. Push main.
-12. Inspect the final history with `git log --oneline --graph --all`.
-
-## 20. Troubleshooting
-
-### "nothing to commit"
-
-Check:
-
-```bash
+\`\`\`bash
+git log --oneline --graph --decorate --all
 git status
-git diff
-```
+git tag -a v1.0.0 -m "Day 4 lab release"
+git tag
+\`\`\`
 
-You may have already committed the change or not modified a tracked file.
+### Expected result
 
-### "remote origin already exists"
+You should have a clean working tree, a feature branch integrated into main, a visible merge history, and a release tag.
 
-Inspect:
+## 19. Independent troubleshooting challenges
 
-```bash
-git remote -v
-```
+Perform each challenge in a disposable practice repository.
 
-Update if required:
+**Challenge A — Unstaged change**
+1. Commit a file.
+2. Modify it.
+3. Inspect git diff.
+4. Restore the file.
+5. Explain what was discarded.
 
-```bash
-git remote set-url origin <new-url>
-```
+**Challenge B — Incorrect staging**
+1. Modify two files.
+2. Stage only one.
+3. Inspect git diff --staged.
+4. Unstage the selected file.
+5. Explain the difference between unstaging and restoring.
 
-### Push rejected
+**Challenge C — Undo a local commit**
+1. Create a commit.
+2. Use git reset --soft HEAD~1.
+3. Inspect status.
+4. Explain why the changes remain staged.
 
-First inspect remote changes:
+**Challenge D — Revert shared-style history**
+1. Create two commits.
+2. Revert the earlier commit.
+3. Inspect the graph.
+4. Explain why the original commit remains.
 
-```bash
-git fetch origin
-git log --oneline --graph --all
-```
+**Challenge E — Stash**
+1. Modify a tracked file.
+2. Stash the change.
+3. Switch branches.
+4. Return and restore the stash.
+5. Explain apply versus pop.
 
-Do not force-push blindly.
+**Challenge F — Merge conflict**
+1. Create two branches from a common commit.
+2. Edit the same line differently.
+3. Merge.
+4. Resolve the conflict.
+5. Explain the two parents of a merge commit.
 
-### Merge conflict
+## 20. Knowledge check
 
-Use:
+1. What problem does version control solve?
+2. What is a distributed version-control system?
+3. What is the difference between Git and GitHub?
+4. What is stored in the .git directory?
+5. Explain the working tree, staging area and repository.
+6. What does git add do?
+7. What does git commit do?
+8. What is the difference between git diff and git diff --staged?
+9. What does HEAD identify?
+10. What is a branch?
+11. Does git branch feature/x switch to the new branch?
+12. Explain fast-forward and three-way merge.
+13. What is a merge conflict?
+14. How do you abort an in-progress merge?
+15. Compare restore, reset and revert.
+16. What is the purpose of git stash?
+17. What is an annotated tag?
+18. Explain MAJOR.MINOR.PATCH.
+19. What does .gitignore do?
+20. Why does .gitignore not protect a secret already committed?
 
-```bash
-git status
-```
+### Answer key
 
-Open each conflicted file, resolve markers, stage the result and complete the merge.
+1. It records changes and provides traceable history.
+2. A system where developers have local repositories containing project history.
+3. Git is version-control software; GitHub is a hosting and collaboration platform.
+4. Git's repository metadata and object/history data.
+5. Files being edited; selected changes; committed history.
+6. It stages changes for the next commit.
+7. It records a snapshot of staged content.
+8. Unstaged versus staged differences.
+9. The current checkout reference.
+10. A movable reference to a commit, representing a line of development.
+11. No. It creates the branch only.
+12. Fast-forward moves a branch reference when possible; three-way merge combines divergent history using a common ancestor.
+13. A change Git cannot automatically reconcile.
+14. git merge --abort.
+15. Restore changes files/index; reset moves a branch and may update index/worktree; revert creates a new reversing commit.
+16. Temporarily shelves work.
+17. A named tag with annotation/message metadata.
+18. Major incompatible changes, minor compatible features, patch fixes.
+19. It specifies patterns for untracked files to ignore.
+20. The secret remains in Git history and must be treated as exposed.
 
-## 21. Knowledge Check
+## 21. Day 4 completion checklist
 
-1. What is Git?
-2. What is the difference between Git and GitHub?
-3. What is the working directory?
-4. What is the staging area?
-5. What does `git commit` create?
-6. What does `git status` show?
-7. Why are branches useful?
-8. What is a merge?
-9. What is a merge conflict?
-10. What does `git clone` do?
-11. What does `git fetch` do?
-12. What does `git pull` do?
-13. What does `git push` do?
-14. What is a Pull Request?
-15. Why use `.gitignore`?
-16. Why is `.gitignore` not enough to protect an already committed secret?
-17. What is the purpose of `git revert`?
-18. What is the risk of resetting a shared branch?
-19. How does Git support CI/CD?
-20. Why should commits be small and meaningful?
-
-### Answer Key
-
-1. A distributed version control system.
-2. Git is the version-control technology; GitHub is a hosted collaboration platform built around Git repositories.
-3. The files currently being edited.
-4. The area where selected changes are prepared for a commit.
-5. A snapshot in Git history.
-6. The current repository state and changed files.
-7. They isolate work from other lines of development.
-8. Combining histories from branches.
-9. A situation where Git cannot automatically determine how to combine changes.
-10. Copies a remote repository locally.
-11. Downloads remote references/objects without integrating them into the current branch.
-12. Fetches and integrates remote changes.
-13. Uploads local commits to a remote repository.
-14. A review/integration workflow for proposed changes.
-15. To keep generated, local or sensitive files out of version control.
-16. The secret may remain in Git history and should be treated as exposed.
-17. Creates a new commit that reverses an earlier commit.
-18. It can rewrite shared history and disrupt collaborators.
-19. CI systems can build, test, scan and deploy changes triggered by Git events.
-20. They improve reviewability, traceability and recovery.
-
-## 22. Day 4 Completion Checklist
-
-- [ ] I understand Git's core model.
+- [ ] I can explain version control and Git.
+- [ ] I can install and configure Git.
 - [ ] I can initialize and clone repositories.
-- [ ] I can stage and commit changes.
-- [ ] I can inspect history and differences.
-- [ ] I can create and switch branches.
-- [ ] I can merge branches and resolve basic conflicts.
-- [ ] I can use GitHub remotes.
-- [ ] I understand fetch, pull and push.
-- [ ] I can use `.gitignore`.
-- [ ] I understand why secrets must not enter Git history.
-- [ ] I can explain how Git connects to CI/CD.
+- [ ] I understand the working tree, staging area and commits.
+- [ ] I can stage and commit selected changes.
+- [ ] I can inspect diffs and commit history.
+- [ ] I understand HEAD and branches.
+- [ ] I can create, switch, rename and delete branches.
+- [ ] I can perform fast-forward and three-way merges.
+- [ ] I can resolve and abort merge conflicts.
+- [ ] I can explain restore, reset, revert and stash.
+- [ ] I can create and inspect tags.
+- [ ] I can use .gitignore appropriately.
+- [ ] I understand the risk of committed secrets.
 
-> **FOMA STANDARD:** Every production change should be traceable from task → commit → review → pipeline → deployment.
+## 22. What comes next?
 
-**Next:** Day 5 — Networking Fundamentals
+Day 5 moves from local Git fundamentals to GitHub-hosted repositories and professional collaboration:
+
+- remote repositories and origin;
+- HTTPS and SSH authentication;
+- clone, fetch, pull and push;
+- upstream branches and synchronization;
+- forks and Pull Requests;
+- code reviews and branch protection;
+- Issues and Projects;
+- GitHub Actions and CI;
+- collaboration security and team workflow.
+
+> **FOMA standard:** Every production change should be traceable from task → branch → commit → review → pipeline → deployment.
+
+---
+
+**Foundation of Mastering Automation (FOMA)**  
+**William Foma — DevOps Trainer**  
+https://www.foma.life
+
+*Learn • Practice • Build • Advance*
