@@ -58,7 +58,7 @@ git show --stat
 ```
 `git log` displays history; `--oneline` is compact; `--graph` draws an ASCII graph; `git show` displays a commit and its changes.
 
-## Instructor demonstration
+## Worked example
 Make edits to two files. Stage one file only and inspect the staged diff. Commit it. Stage and commit the second file separately. Use `git log --oneline` to show focused checkpoints.
 
 ## Hands-on lab
@@ -91,7 +91,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 90 minutes. **Prerequisite:** a local repository with at least one commit.
 
