@@ -84,3 +84,50 @@ Explain Git versus GitHub in your own words. Submit the output of `git --version
 **William Foma — DevOps Trainer**  
 https://foma.life  
 #foma.life
+
+
+## Instructor preparation and lesson delivery
+
+**Suggested duration:** 90 minutes. This is a teaching recommendation, not a technical requirement.
+
+**Before class**
+- Confirm every learner can open a terminal. On Windows, Git Bash is suitable; on Linux, use the system terminal; on macOS, use Terminal.
+- Ask learners to identify their operating system. Do not assume all commands for installing software are identical.
+- Explain that this lesson uses Git locally. A GitHub account is not required for the first exercises.
+- Write the terms *version*, *change*, *history*, *repository*, and *commit* where learners can refer to them.
+
+**Teaching sequence**
+1. Start with a concrete example: a website has a working homepage. A developer edits it and accidentally removes a navigation link.
+2. Ask how the developer could identify the previous content if there were no saved history.
+3. Explain that a normal file save replaces the previous file contents; version control records a sequence of project states.
+4. Distinguish a backup from version control. A backup is a copy for recovery; version control records changes and their relationships over time.
+5. Explain that Git is distributed. Each clone has repository history locally. GitHub is a hosted collaboration service, not the Git engine itself.
+6. Demonstrate Git version and configuration commands. Explain each output field rather than simply asking learners to copy it.
+
+**Command explanation**
+- `git --version`: prints the installed Git version. It does not install or update Git.
+- `git config --global user.name "Student One"`: sets the author name in the user's global Git configuration.
+- `git config --global user.email "student@example.com"`: sets the author email used in commit metadata.
+- `git config --global init.defaultBranch main`: sets the initial branch name for newly initialized repositories. It does not rename branches in repositories that already exist.
+- `git config --list --show-origin`: displays effective configuration entries and the files from which they were read. Review the output before sharing it because configuration can contain personal details.
+
+**Verify installation**
+Run `git --version`. A successful installation prints a line similar to `git version 2.x.y`; the exact version depends on the installed release. If the command is not found, Git is not available on the current PATH. Install Git using the official instructions for the learner's operating system, reopen the terminal, and retry.
+
+**Guided exercise with expected result**
+Each learner must:
+1. Run `git --version`.
+2. Configure their own name and an email they are permitted to use.
+3. Run `git config user.name` and `git config user.email`.
+4. Explain that the output is commit author metadata, not login credentials.
+5. Run `git config --global init.defaultBranch`.
+
+Expected: Git prints a version; the two identity queries print the configured values; the default-branch query prints `main` if the global setting was applied. If a learner has a different pre-existing configuration, inspect it rather than assuming the command failed.
+
+**Instructor questions**
+- If you edit and save a file twice, can a normal editor necessarily show the earlier version? No, not unless another history or backup mechanism exists.
+- Can Git create a commit without a GitHub account? Yes.
+- Does setting a Git author email authenticate you to GitHub? No.
+
+**Exit ticket**
+Ask each learner to write two sentences: one defining Git and one explaining what GitHub adds. Do not accept “Git and GitHub are the same thing” as a correct answer.
