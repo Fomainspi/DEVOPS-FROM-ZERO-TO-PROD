@@ -147,27 +147,27 @@ Git is an important foundation for CI/CD and GitOps. The automation and GitHub-s
 
 Check whether Git is installed:
 
-\`\`\`bash
+\`\`\`
 git --version
 \`\`\`
 
 On Ubuntu or Debian:
 
-\`\`\`bash
+\`\`\`
 sudo apt update
 sudo apt install git -y
 \`\`\`
 
 Configure the name and email recorded in your commits:
 
-\`\`\`bash
+\`\`\`
 git config --global user.name "Student One"
 git config --global user.email "student@example.com"
 \`\`\`
 
 Inspect configuration:
 
-\`\`\`bash
+\`\`\`
 git config --global --list
 git config --list
 \`\`\`
@@ -182,7 +182,7 @@ A repository (repo) is a project managed by Git. Git's internal data is stored i
 
 Create a project:
 
-\`\`\`bash
+\`\`\`
 mkdir foma-git-lab
 cd foma-git-lab
 git init
@@ -190,7 +190,7 @@ git init
 
 Inspect hidden files:
 
-\`\`\`bash
+\`\`\`
 ls -la
 \`\`\`
 
@@ -198,14 +198,14 @@ You should see the .git directory.
 
 ### Create project files
 
-\`\`\`bash
+\`\`\`
 mkdir src docs
 touch README.md src/app.py docs/notes.md
 \`\`\`
 
 Check the state:
 
-\`\`\`bash
+\`\`\`
 git status
 \`\`\`
 
@@ -215,7 +215,7 @@ New files are reported as **untracked**. Git can see them, but they have not yet
 
 Cloning creates a local copy of a remote repository, including its history:
 
-\`\`\`bash
+\`\`\`
 git clone https://github.com/OWNER/REPOSITORY.git
 cd REPOSITORY
 \`\`\`
@@ -264,7 +264,7 @@ A commit records the staged snapshot in the repository history. A commit does no
 
 ### Demonstration
 
-\`\`\`bash
+\`\`\`
 echo "# FOMA Git Lab" > README.md
 echo "print('Hello FOMA')" > app.py
 
@@ -292,26 +292,26 @@ Observe how the file states change after each command.
 
 Stage one file:
 
-\`\`\`bash
+\`\`\`
 git add README.md
 \`\`\`
 
 Stage all changes under the current directory:
 
-\`\`\`bash
+\`\`\`
 git add .
 \`\`\`
 
 Check what is staged:
 
-\`\`\`bash
+\`\`\`
 git status
 git diff --staged
 \`\`\`
 
 Create a commit:
 
-\`\`\`bash
+\`\`\`
 git commit -m "docs: add project README"
 \`\`\`
 
@@ -337,7 +337,7 @@ Small, focused commits are easier to review and troubleshoot.
 
 ### git status
 
-\`\`\`bash
+\`\`\`
 git status
 \`\`\`
 
@@ -345,7 +345,7 @@ Shows the current branch and the state of files.
 
 ### git diff
 
-\`\`\`bash
+\`\`\`
 git diff
 \`\`\`
 
@@ -353,7 +353,7 @@ Shows unstaged changes compared with the index.
 
 ### git diff --staged
 
-\`\`\`bash
+\`\`\`
 git diff --staged
 \`\`\`
 
@@ -361,7 +361,7 @@ Shows staged changes compared with the current commit.
 
 ### git show
 
-\`\`\`bash
+\`\`\`
 git show
 git show COMMIT_ID
 git show --stat COMMIT_ID
@@ -371,7 +371,7 @@ Shows a commit and its changes.
 
 ### Demonstration
 
-\`\`\`bash
+\`\`\`
 echo "Day 4: Git fundamentals" >> README.md
 git diff
 git add README.md
@@ -393,7 +393,7 @@ Initial    Add login  Fix login
 
 View history:
 
-\`\`\`bash
+\`\`\`
 git log
 git log --oneline
 git log --oneline --decorate
@@ -414,7 +414,7 @@ A detached HEAD occurs when you check out a commit directly rather than a branch
 
 ### Inspect line history
 
-\`\`\`bash
+\`\`\`
 git blame README.md
 \`\`\`
 
@@ -422,7 +422,7 @@ This annotates lines with the commit and author information associated with the 
 
 ### Read a graphical history
 
-\`\`\`bash
+\`\`\`
 git log --oneline --decorate --graph --all
 \`\`\`
 
@@ -449,14 +449,14 @@ The feature branch and main share an earlier commit, then develop separately.
 
 ### List branches
 
-\`\`\`bash
+\`\`\`
 git branch
 git branch --all
 \`\`\`
 
 ### Create a branch
 
-\`\`\`bash
+\`\`\`
 git branch feature/login
 \`\`\`
 
@@ -464,13 +464,13 @@ This creates a branch but does not switch to it.
 
 ### Switch branches
 
-\`\`\`bash
+\`\`\`
 git switch feature/login
 \`\`\`
 
 ### Create and switch in one step
 
-\`\`\`bash
+\`\`\`
 git switch -c feature/about-page
 \`\`\`
 
@@ -478,13 +478,13 @@ git switch -c feature/about-page
 
 Rename the current branch:
 
-\`\`\`bash
+\`\`\`
 git branch -m feature/about
 \`\`\`
 
 Rename another branch:
 
-\`\`\`bash
+\`\`\`
 git branch -m old-name new-name
 \`\`\`
 
@@ -492,13 +492,13 @@ git branch -m old-name new-name
 
 Delete a branch that has been merged:
 
-\`\`\`bash
+\`\`\`
 git branch -d feature/about-page
 \`\`\`
 
 Force deletion:
 
-\`\`\`bash
+\`\`\`
 git branch -D feature/about-page
 \`\`\`
 
@@ -512,14 +512,14 @@ Historically, Git commonly initialized repositories with the name master. Many p
 
 Start from your main branch:
 
-\`\`\`bash
+\`\`\`
 git switch main
 git switch -c feature/health-check
 \`\`\`
 
 Create a file and commit it:
 
-\`\`\`bash
+\`\`\`
 mkdir -p scripts
 cat > scripts/health-check.sh <<'EOF'
 #!/usr/bin/env bash
@@ -536,13 +536,13 @@ git commit -m "feat: add basic system health check"
 
 Inspect the branch history:
 
-\`\`\`bash
+\`\`\`
 git log --oneline --decorate --graph --all
 \`\`\`
 
 Switch back to main:
 
-\`\`\`bash
+\`\`\`
 git switch main
 \`\`\`
 
@@ -550,7 +550,7 @@ If the new file was created only on the feature branch and was not merged, it wi
 
 Switch back:
 
-\`\`\`bash
+\`\`\`
 git switch feature/health-check
 \`\`\`
 
@@ -562,7 +562,7 @@ Merging integrates the history and changes of one branch into another.
 
 The branch you have checked out is normally the target branch.
 
-\`\`\`bash
+\`\`\`
 git switch main
 git merge feature/health-check
 \`\`\`
@@ -615,7 +615,7 @@ The merge commit has two parents, preserving both lines of history.
 
 ### Inspect the result
 
-\`\`\`bash
+\`\`\`
 git log --oneline --graph --decorate --all
 git show --stat HEAD
 \`\`\`
@@ -628,7 +628,7 @@ A merge conflict occurs when Git cannot automatically combine changes. A common 
 
 Start with a repository containing introduction.txt and commit it on main:
 
-\`\`\`bash
+\`\`\`
 git switch main
 echo "Welcome to the FOMA platform." > introduction.txt
 git add introduction.txt
@@ -637,7 +637,7 @@ git commit -m "docs: add introduction"
 
 Create a feature branch:
 
-\`\`\`bash
+\`\`\`
 git switch -c feature/about-intro
 echo "Welcome to the FOMA Cloud Engineering platform." > introduction.txt
 git add introduction.txt
@@ -646,7 +646,7 @@ git commit -m "docs: update introduction on feature branch"
 
 Return to main and make a different change to the same line:
 
-\`\`\`bash
+\`\`\`
 git switch main
 echo "Welcome to the FOMA DevOps platform." > introduction.txt
 git add introduction.txt
@@ -655,7 +655,7 @@ git commit -m "docs: update introduction on main"
 
 Attempt the merge:
 
-\`\`\`bash
+\`\`\`
 git merge feature/about-intro
 \`\`\`
 
@@ -689,14 +689,14 @@ Welcome to the FOMA DevOps and Cloud Engineering platform.
 
 Edit the file, remove all markers, then:
 
-\`\`\`bash
+\`\`\`
 git add introduction.txt
 git commit -m "merge: resolve introduction conflict"
 \`\`\`
 
 Verify:
 
-\`\`\`bash
+\`\`\`
 git status
 git log --oneline --graph --decorate --all
 \`\`\`
@@ -707,7 +707,7 @@ git log --oneline --graph --decorate --all
 
 If you decide not to continue the merge:
 
-\`\`\`bash
+\`\`\`
 git merge --abort
 \`\`\`
 
@@ -721,7 +721,7 @@ Different commands undo different kinds of changes. Understand the state before 
 
 Discard unstaged changes in a tracked file:
 
-\`\`\`bash
+\`\`\`
 git restore app.py
 \`\`\`
 
@@ -729,7 +729,7 @@ This can discard work. Do not run it when you need to preserve those edits.
 
 ### Unstage a file
 
-\`\`\`bash
+\`\`\`
 git restore --staged app.py
 \`\`\`
 
@@ -741,19 +741,19 @@ Reset moves the current branch reference to a target commit and updates the inde
 
 **Soft reset:** moves the branch but keeps changes staged.
 
-\`\`\`bash
+\`\`\`
 git reset --soft HEAD~1
 \`\`\`
 
 **Mixed reset (default):** moves the branch and unstages the changes, keeping them in the working tree.
 
-\`\`\`bash
+\`\`\`
 git reset --mixed HEAD~1
 \`\`\`
 
 **Hard reset:** moves the branch and makes the index and working tree match the target commit.
 
-\`\`\`bash
+\`\`\`
 git reset --hard HEAD~1
 \`\`\`
 
@@ -763,7 +763,7 @@ git reset --hard HEAD~1
 
 git revert creates a new commit that reverses the changes introduced by an earlier commit.
 
-\`\`\`bash
+\`\`\`
 git revert COMMIT_ID
 \`\`\`
 
@@ -782,7 +782,7 @@ This is commonly preferred for undoing changes already shared with other people 
 
 Stash temporarily shelves tracked working-tree changes so you can switch tasks without making an incomplete commit.
 
-\`\`\`bash
+\`\`\`
 git stash
 git stash list
 git stash apply
@@ -799,31 +799,31 @@ A tag gives a name to a particular commit. Teams commonly use tags to identify r
 
 Create an annotated tag:
 
-\`\`\`bash
+\`\`\`
 git tag -a v1.0.0 -m "First FOMA lab release"
 \`\`\`
 
 List tags:
 
-\`\`\`bash
+\`\`\`
 git tag
 \`\`\`
 
 Inspect a tag:
 
-\`\`\`bash
+\`\`\`
 git show v1.0.0
 \`\`\`
 
 Push a tag to a remote:
 
-\`\`\`bash
+\`\`\`
 git push origin v1.0.0
 \`\`\`
 
 Push all local tags:
 
-\`\`\`bash
+\`\`\`
 git push origin --tags
 \`\`\`
 
@@ -875,14 +875,14 @@ Thumbs.db
 
 Create or edit the file:
 
-\`\`\`bash
+\`\`\`
 vim .gitignore
 git status
 \`\`\`
 
 **Important:** .gitignore does not remove a file already tracked by Git. To stop tracking a file while keeping it locally:
 
-\`\`\`bash
+\`\`\`
 git rm --cached .env
 git commit -m "chore: stop tracking local environment file"
 \`\`\`
@@ -902,7 +902,7 @@ Never commit:
 
 Use environment variables and approved secret managers. Before committing, inspect:
 
-\`\`\`bash
+\`\`\`
 git status
 git diff --staged
 \`\`\`
@@ -917,7 +917,7 @@ Build a local project, record commits, develop a feature branch, create a merge 
 
 ### Step 1 — Create the project
 
-\`\`\`bash
+\`\`\`
 mkdir foma-git-day4
 cd foma-git-day4
 git init
@@ -925,7 +925,7 @@ git init
 
 ### Step 2 — Create files
 
-\`\`\`bash
+\`\`\`
 mkdir src docs
 echo "# FOMA Day 4 Git Lab" > README.md
 echo "print('Hello FOMA')" > src/app.py
@@ -934,7 +934,7 @@ echo "Local Git practice" > docs/notes.md
 
 ### Step 3 — Stage and commit
 
-\`\`\`bash
+\`\`\`
 git status
 git add .
 git diff --staged
@@ -943,7 +943,7 @@ git commit -m "chore: initialize Git training project"
 
 ### Step 4 — Create a feature branch
 
-\`\`\`bash
+\`\`\`
 git switch -c feature/health-check
 echo "Health-check feature" >> README.md
 git add README.md
@@ -952,7 +952,7 @@ git commit -m "feat: document health-check feature"
 
 ### Step 5 — Change main independently
 
-\`\`\`bash
+\`\`\`
 git switch main
 echo "Main branch update" >> README.md
 git add README.md
@@ -961,13 +961,13 @@ git commit -m "docs: update main branch README"
 
 ### Step 6 — Merge and resolve
 
-\`\`\`bash
+\`\`\`
 git merge feature/health-check
 \`\`\`
 
 If the changes overlap, inspect the conflict, edit the file, remove markers and complete the merge:
 
-\`\`\`bash
+\`\`\`
 git status
 # Edit README.md to resolve the conflict
 git add README.md
@@ -976,7 +976,7 @@ git commit -m "merge: resolve README conflict"
 
 ### Step 7 — Inspect history and tag
 
-\`\`\`bash
+\`\`\`
 git log --oneline --graph --decorate --all
 git status
 git tag -a v1.0.0 -m "Day 4 lab release"
