@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400">
+<style>text{font-family:Arial,sans-serif;fill:#101828}.t{font-size:28px;font-weight:bold}.s{font-size:16px;fill:#475467}.h{font-size:18px;font-weight:bold}.f{font-size:13px;fill:#667085}</style>
+<rect width="1000" height="400" fill="white"/><text x="50" y="60" class="t">Commit history and HEAD</text><text x="50" y="92" class="s">Commits point to parents; HEAD identifies the current checkout.</text>
+<path d="M160 220 H820" stroke="#667085" stroke-width="5"/>
+<g fill="#1677c8"><circle cx="180" cy="220" r="13"/><circle cx="500" cy="220" r="13"/><circle cx="820" cy="220" r="13"/></g>
+<text x="180" y="185" text-anchor="middle" class="h">A</text><text x="500" y="185" text-anchor="middle" class="h">B</text><text x="820" y="185" text-anchor="middle" class="h">C</text>
+<text x="180" y="260" text-anchor="middle" class="s">Initial</text><text x="500" y="260" text-anchor="middle" class="s">Add feature</text><text x="820" y="260" text-anchor="middle" class="s">Fix bug</text>
+<path d="M820 125 V195" stroke="#8b5cf6" stroke-width="3"/><path d="M810 135 L820 120 L830 135" fill="none" stroke="#8b5cf6" stroke-width="3"/><text x="820" y="112" text-anchor="middle" class="h" fill="#8b5cf6">HEAD → main</text>
+<text x="50" y="350" class="f">Illustrative commit chain; actual histories may contain branches and merge commits.</text><text x="50" y="380" class="f">FOMA — Foundation of Mastering Automation | foma.life</text></svg>
