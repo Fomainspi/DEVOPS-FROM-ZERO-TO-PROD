@@ -54,7 +54,7 @@ Review correctness, readability, tests, security, scope, and whether the change 
 ## 7.5 Keep a branch current
 If the target branch advances, fetch and integrate changes using the team's agreed merge or rebase policy. Avoid force-pushing shared branches without coordination. If force-pushing your own feature branch is necessary, understand the impact and prefer `--force-with-lease` over blind `--force`.
 
-## Instructor demonstration
+## Worked example
 Use two learner accounts or a trainer-owned repository. One learner creates a branch and PR. Another reviews, requests a small change, and approves after the update.
 
 ## Hands-on team lab
@@ -89,7 +89,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 100 minutes. **Prerequisite:** GitHub repository and basic remote commands from Lesson 6.
 
