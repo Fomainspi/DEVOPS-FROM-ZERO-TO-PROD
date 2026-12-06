@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+<style>text{font-family:Arial,sans-serif;fill:#101828}.t{font-size:28px;font-weight:bold}.s{font-size:16px;fill:#475467}.lab{font-size:17px;font-weight:bold}.foot{font-size:13px;fill:#667085}</style>
+<rect width="1000" height="460" fill="white"/><text x="50" y="60" class="t">Git branching and merging</text><text x="50" y="92" class="s">A feature branch develops independently, then its history is integrated into main.</text>
+<path d="M100 260 L280 260 L450 260 L650 260 L850 260" stroke="#1677c8" stroke-width="6" fill="none"/>
+<path d="M280 260 C350 260 350 150 450 150 L650 150 C730 150 760 260 850 260" stroke="#16a36a" stroke-width="6" fill="none"/>
+<g fill="#1677c8"><circle cx="100" cy="260" r="10"/><circle cx="280" cy="260" r="10"/><circle cx="450" cy="260" r="10"/><circle cx="650" cy="260" r="10"/></g><g fill="#16a36a"><circle cx="450" cy="150" r="10"/><circle cx="650" cy="150" r="10"/></g><circle cx="850" cy="260" r="12" fill="#8b5cf6"/>
+<text x="100" y="295" class="lab">A</text><text x="280" y="295" class="lab">B</text><text x="440" y="185" class="lab">C</text><text x="640" y="185" class="lab">D</text><text x="440" y="295" class="lab">E</text><text x="840" y="295" class="lab">M</text>
+<text x="50" y="390" class="s">Blue: main history | Green: feature history | Purple: merge commit (conceptual example)</text><text x="50" y="430" class="foot">FOMA — Foundation of Mastering Automation | foma.life</text></svg>
