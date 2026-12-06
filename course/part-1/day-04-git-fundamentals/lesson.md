@@ -51,6 +51,8 @@ A version-control system records a history instead of relying on manually named 
 
 ### Illustration: project history
 
+![Git commit history and HEAD](illustrations/git-history-head.svg)
+
 Initial website
      |
      v
@@ -184,6 +186,8 @@ cd REPOSITORY
 Day 5 covers publishing and collaborating with a GitHub-hosted remote in detail.
 
 ## 6. The three local areas in Git
+![Git working tree, staging area and repository workflow](illustrations/git-workflow.svg)
+
 
 The most important mental model is the relationship between the working tree, staging area and local repository.
 
@@ -365,6 +369,8 @@ A branch is a movable reference to a commit. Branches allow developers to develo
 ### Illustration
 
                   C---D  feature/login
+
+![Git branching and merging](illustrations/git-branching-merge.svg)
                  /
 A---B-----------+
      \\\\
