@@ -103,3 +103,91 @@ Demonstrate restore, reset --soft, revert, stash, and an annotated tag in a disp
 **William Foma — DevOps Trainer**  
 https://foma.life  
 #foma.life
+
+
+## Instructor preparation and lesson delivery
+
+**Suggested duration:** 100 minutes. **Safety rule:** perform reset and discard exercises only in a disposable practice repository. Never demonstrate destructive commands on a learner's real project.
+
+**Teach the decision process first**
+Before undoing anything, ask:
+1. Is the change committed?
+2. Is it staged?
+3. Is it already pushed or shared?
+4. Must the change be discarded, kept for later, or reversed with a new commit?
+
+The answer determines the appropriate command.
+
+**Demonstration A — restore an unstaged file edit**
+Start with a committed README:
+```bash
+echo "Temporary line" >> README.md
+git status
+git diff
+git restore README.md
+git status
+```
+Explain that `git restore README.md` discards the unstaged working-tree modification and restores the file from the index. If the file had staged content, restore without a source restores the working tree from the staged version, not necessarily from the last commit.
+
+**Demonstration B — unstage but keep edits**
+```bash
+echo "Keep this line" >> README.md
+git add README.md
+git status
+git restore --staged README.md
+git status
+git diff
+```
+Expected: the file is no longer staged, but its edit remains in the working tree. Explain that `--staged` changes the index; it does not discard the working-tree content.
+
+**Demonstration C — reset modes**
+Explain before running:
+- `--soft`: move the current branch reference; keep index and working tree content.
+- `--mixed`: move the branch reference and reset the index; keep working-tree content.
+- `--hard`: move the branch reference and reset both index and working tree. Uncommitted changes can be lost.
+
+In a disposable repository with at least two commits:
+```bash
+git log --oneline -3
+git reset --soft HEAD~1
+git status
+```
+Expected: the latest commit is no longer at the branch tip, and its changes are staged. Explain that this rewrites the local branch history. Do not use this casually on commits others may already have pulled.
+
+**Demonstration D — revert a commit**
+Use a commit ID from `git log --oneline`:
+```bash
+git log --oneline
+git revert COMMIT_ID
+git log --oneline -3
+```
+Replace `COMMIT_ID` with the actual identifier. Expected: Git creates a new commit that reverses the selected commit's changes. It preserves the earlier commit in history. If conflicts occur, resolve them as in Lesson 4.
+
+**Demonstration E — stash**
+```bash
+echo "Unfinished work" >> README.md
+git stash push -m "work in progress"
+git status
+git stash list
+git stash show -p
+git stash apply
+git status
+```
+Explain that stash temporarily stores tracked working changes and restores the working tree to a clean state. By default, untracked files are not included; `git stash -u` includes untracked files. `apply` keeps the stash entry; `pop` applies and removes it if successful. Stash is not a substitute for commits or backups.
+
+**Demonstration F — tags**
+```bash
+git tag -a v1.0.0 -m "Release version 1.0.0"
+git show v1.0.0
+git tag
+```
+Explain that an annotated tag labels a specific commit. It does not publish a release by itself. Pushing the tag requires a remote and permission.
+
+**Troubleshooting and safe practice**
+- If `git revert` opens an editor, enter/save the commit message and close the editor.
+- If `git stash pop` causes conflicts, resolve files, stage the resolutions, and inspect the stash list; do not assume the stash was removed.
+- If a reset appears to remove a commit, stop making changes and inspect `git reflog`; recovery may be possible, but it is not guaranteed indefinitely.
+- Never run `git reset --hard` without understanding exactly what will be discarded.
+
+**Assessment**
+Give learners four scenarios: discard an unstaged edit; unstage but keep an edit; reverse a shared commit; temporarily put aside unfinished work. They must choose and justify the command before executing it.
