@@ -100,7 +100,7 @@ A GitHub repository typically contains:
 
 Create a local project:
 
-\`\`\`bash
+\`\`\`
 mkdir foma-github-lab
 cd foma-github-lab
 git init
@@ -112,7 +112,7 @@ git commit -m "docs: add initial README"
 
 Add the GitHub repository as a remote:
 
-\`\`\`bash
+\`\`\`
 git remote add origin https://github.com/USERNAME/foma-github-lab.git
 \`\`\`
 
@@ -120,7 +120,7 @@ Replace USERNAME with your GitHub username.
 
 Inspect remote configuration:
 
-\`\`\`bash
+\`\`\`
 git remote -v
 \`\`\`
 
@@ -132,7 +132,7 @@ The remote URL tells Git where the remote repository is located.
 
 Push the local main branch:
 
-\`\`\`bash
+\`\`\`
 git push -u origin main
 \`\`\`
 
@@ -169,20 +169,20 @@ SSH uses a key pair:
 
 Generate an Ed25519 key:
 
-\`\`\`bash
+\`\`\`
 ssh-keygen -t ed25519 -C "student@example.com"
 \`\`\`
 
 Start the SSH agent and add the key (commands may differ by operating system):
 
-\`\`\`bash
+\`\`\`
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 \`\`\`
 
 Display the public key so you can add it to GitHub:
 
-\`\`\`bash
+\`\`\`
 cat ~/.ssh/id_ed25519.pub
 \`\`\`
 
@@ -190,13 +190,13 @@ Add the public key in GitHub account settings under SSH and GPG keys. Never uplo
 
 Test the connection:
 
-\`\`\`bash
+\`\`\`
 ssh -T git@github.com
 \`\`\`
 
 Change a repository's remote URL if needed:
 
-\`\`\`bash
+\`\`\`
 git remote set-url origin git@github.com:USERNAME/foma-github-lab.git
 git remote -v
 \`\`\`
@@ -209,7 +209,7 @@ These four operations are essential for daily collaboration.
 
 Clone creates a local copy of a remote repository and its history:
 
-\`\`\`bash
+\`\`\`
 git clone https://github.com/USERNAME/foma-github-lab.git
 cd foma-github-lab
 \`\`\`
@@ -218,13 +218,13 @@ cd foma-github-lab
 
 Fetch downloads new remote objects and updates remote-tracking references. It does not automatically merge those changes into your current branch.
 
-\`\`\`bash
+\`\`\`
 git fetch origin
 \`\`\`
 
 Inspect remote branches:
 
-\`\`\`bash
+\`\`\`
 git branch --all
 git log --oneline --graph --decorate --all
 \`\`\`
@@ -235,7 +235,7 @@ Pull fetches and integrates remote changes into the current branch. The integrat
 
 A cautious fast-forward-only example:
 
-\`\`\`bash
+\`\`\`
 git pull --ff-only origin main
 \`\`\`
 
@@ -245,7 +245,7 @@ If local and remote histories have diverged, this command stops instead of creat
 
 Push sends local commits to the remote:
 
-\`\`\`bash
+\`\`\`
 git push origin main
 \`\`\`
 
@@ -281,14 +281,14 @@ These references can differ.
 
 Inspect:
 
-\`\`\`bash
+\`\`\`
 git branch -vv
 git branch --all
 \`\`\`
 
 When you run:
 
-\`\`\`bash
+\`\`\`
 git push -u origin main
 \`\`\`
 
@@ -296,7 +296,7 @@ Git sets the upstream relationship for the local branch.
 
 After this, the following may be sufficient:
 
-\`\`\`bash
+\`\`\`
 git push
 git pull
 \`\`\`
@@ -305,7 +305,7 @@ git pull
 
 Use a feature branch rather than making every change directly on main.
 
-\`\`\`bash
+\`\`\`
 git switch main
 git pull --ff-only origin main
 git switch -c feature/health-check
@@ -313,7 +313,7 @@ git switch -c feature/health-check
 
 Make a change:
 
-\`\`\`bash
+\`\`\`
 mkdir -p docs
 echo "Health check endpoint: GET /health" > docs/health-check.md
 git add docs/health-check.md
@@ -322,7 +322,7 @@ git commit -m "docs: add health-check documentation"
 
 Push the branch:
 
-\`\`\`bash
+\`\`\`
 git push -u origin feature/health-check
 \`\`\`
 
@@ -550,7 +550,7 @@ Common CI tasks include:
 
 ### Create a small Python example project
 
-\`\`\`bash
+\`\`\`
 mkdir foma-actions-lab
 cd foma-actions-lab
 git init
@@ -575,7 +575,7 @@ EOF
 
 Create the workflow directory:
 
-\`\`\`bash
+\`\`\`
 mkdir -p .github/workflows
 \`\`\`
 
@@ -781,13 +781,13 @@ The team should have a GitHub repository containing all pages, reviewable Pull R
 
 Inspect the remote URL:
 
-\`\`\`bash
+\`\`\`
 git remote -v
 \`\`\`
 
 For SSH:
 
-\`\`\`bash
+\`\`\`
 ssh -T git@github.com
 \`\`\`
 
@@ -804,13 +804,13 @@ Check:
 
 ### Remote already exists
 
-\`\`\`bash
+\`\`\`
 git remote -v
 \`\`\`
 
 Update the URL if required:
 
-\`\`\`bash
+\`\`\`
 git remote set-url origin NEW_REMOTE_URL
 \`\`\`
 
@@ -820,7 +820,7 @@ This means the remote branch contains commits not included in your local branch.
 
 First inspect:
 
-\`\`\`bash
+\`\`\`
 git fetch origin
 git log --oneline --graph --decorate --all
 \`\`\`
@@ -829,7 +829,7 @@ Then integrate the remote changes using an agreed strategy.
 
 For example, when appropriate for the branch:
 
-\`\`\`bash
+\`\`\`
 git pull --rebase origin main
 \`\`\`
 
