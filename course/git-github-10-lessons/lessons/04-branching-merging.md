@@ -96,3 +96,80 @@ Create a feature branch, make two commits, merge into main, and submit the graph
 **William Foma — DevOps Trainer**  
 https://foma.life  
 #foma.life
+
+
+## Instructor preparation and lesson delivery
+
+**Suggested duration:** 100 minutes. **Prerequisite:** a repository with at least one commit on `main`.
+
+**Teach the mental model**
+A branch is a named reference to a commit. Creating a branch does not create an independent copy of every file. It gives the developer a separate line of development. When a commit is made while a branch is checked out, that branch reference advances to the new commit.
+
+**Demonstration A — create a feature branch**
+```bash
+git branch
+git switch -c feature/add-about-page
+git branch --show-current
+```
+Expected: Git creates the branch and switches to it. The current branch command prints `feature/add-about-page`. The asterisk in `git branch` marks the checked-out branch.
+
+Create a change and commit:
+```bash
+echo "About this project" > about.md
+git add about.md
+git commit -m "feat: add about page"
+git log --oneline --decorate --all
+```
+Explain that the new commit is on the feature branch. The `main` reference has not moved.
+
+**Demonstration B — merge**
+```bash
+git switch main
+git merge feature/add-about-page
+git log --oneline --graph --decorate --all
+```
+Expected: Git integrates the feature branch into the currently checked-out `main`. If main has not advanced since the feature branch was created, Git can fast-forward main. Explain that a fast-forward moves the branch pointer; it does not need a separate merge commit.
+
+**Demonstration C — create a real conflict**
+Start with a committed `README.md` containing one line, for example `Project status: draft`.
+```bash
+git switch -c feature/change-status
+echo "Project status: ready" > README.md
+git add README.md
+git commit -m "docs: mark project ready"
+git switch main
+echo "Project status: in progress" > README.md
+git add README.md
+git commit -m "docs: update project status"
+git merge feature/change-status
+```
+Expected: Git reports a conflict in `README.md`, because both branches changed the same line differently. Git does not know which wording is correct for the project.
+
+Open `README.md`. Explain the conflict markers:
+- `<<<<<<< HEAD`: begins the current branch's version.
+- `=======`: separates the two versions.
+- `>>>>>>> feature/change-status`: ends the incoming branch's version.
+The marker text is temporary merge metadata, not valid final project content.
+
+Resolve by choosing a final line, for example `Project status: ready for review`, and removing all markers:
+```bash
+git add README.md
+git status
+git commit -m "merge: resolve project status conflict"
+```
+Expected: status no longer lists unmerged paths; the merge is completed. Depending on Git's merge state and configuration, Git may open an editor for the merge commit message; save and close the editor to finish.
+
+**Abort option**
+If the merge is still in progress and the learner wants to abandon it, `git merge --abort` attempts to return to the state before the merge. It is not a general undo command for arbitrary edits made outside the merge.
+
+**Instructor lab checkpoints**
+At each checkpoint ask learners to show current branch, status, and log graph. Learners must demonstrate a clean merge and one manually resolved conflict.
+
+**Troubleshooting**
+- “Already up to date”: the target branch already contains the commits being merged; verify branch names and graph.
+- “Not something we can merge”: check the spelling of the branch and `git branch`.
+- Merge conflict remains: inspect `git status`, edit the file, remove every marker, then stage it.
+- Accidental edits before merge: inspect status before aborting; protect uncommitted work.
+
+**Assessment**
+Learners explain which branch receives the merge and why a conflict cannot be resolved safely by Git without project context.
