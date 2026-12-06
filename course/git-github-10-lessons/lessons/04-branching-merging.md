@@ -64,7 +64,7 @@ git commit
 ```
 For a merge in progress, `git merge --abort` attempts to return to the pre-merge state.
 
-## Instructor demonstration
+## Worked example
 Draw two development lines. Demonstrate a feature branch, fast-forward merge, then a deliberate same-line conflict. Explain why Git cannot safely choose a version.
 
 ## Hands-on lab
@@ -98,7 +98,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 100 minutes. **Prerequisite:** a repository with at least one commit on `main`.
 
