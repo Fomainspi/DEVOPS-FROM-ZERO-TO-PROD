@@ -40,6 +40,8 @@ GitHub provides a place for a team to share commits, branches and releases. It a
 
 ### Illustration: local and remote repositories
 
+![Local and remote Git repositories](illustrations/local-remote.svg)
+
             GITHUB
        Remote Repository
           /    |    \\\\
@@ -207,6 +209,8 @@ git push origin main
 ### Illustration
 
 LOCAL REPOSITORY                   GITHUB
+
+![Git push, fetch and pull workflow](illustrations/local-remote.svg)
        |                              |
        |---------- git push --------->|
        |                              |
@@ -277,6 +281,8 @@ A PR gives the team a place to inspect a diff, discuss the design, request chang
 
 ### PR workflow illustration
 
+![GitHub Pull Request workflow](illustrations/pull-request-workflow.svg)
+
            TASK / ISSUE
                 |
                 v
@@ -343,6 +349,9 @@ Documentation-only change.
 A good PR explains what changed, why it changed, how it was tested and what risks or operational considerations exist.
 
 ## 10. Code review
+
+![GitHub team collaboration](illustrations/github-collaboration.svg)
+
 
 A code review is a structured examination of proposed changes.
 
@@ -454,6 +463,8 @@ Common CI tasks include:
 - building an application.
 
 ### CI illustration
+
+![GitHub Actions continuous integration workflow](illustrations/github-actions-ci.svg)
 
        PUSH / PULL REQUEST
                 |
