@@ -93,7 +93,7 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 90 minutes. **Prerequisite:** a local repository with at least one commit.
+**Estimated study time:** 90 minutes. **Prerequisite:** a local repository with at least one commit.
 
 **Teach the difference between saving and committing**
 Saving a file writes its current contents to disk. Staging selects content for the next snapshot. Committing records that staged snapshot in repository history. A commit does not automatically upload anything to GitHub.
