@@ -56,7 +56,7 @@ node_modules/
 ```
 If a secret is committed, assume it may be exposed: revoke or rotate it immediately. Removing it from the latest file does not erase it from Git history or copies already made.
 
-## Instructor demonstration
+## Worked example
 Create an issue with acceptance criteria, label it, add it to a project board, and link it to a PR. Show repository access and branch protection settings. Explain why private does not mean safe for secrets.
 
 ## Hands-on lab
@@ -89,7 +89,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 90 minutes. **Prerequisite:** access to a GitHub repository. Project board features and branch protection options can vary by account plan and organization policy; demonstrate only controls visible in the training repository.
 
