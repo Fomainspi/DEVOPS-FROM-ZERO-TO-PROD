@@ -107,7 +107,7 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 100 minutes. **Safety rule:** perform reset and discard exercises only in a disposable practice repository. Never demonstrate destructive commands on a learner's real project.
+**Estimated study time:** 100 minutes. **Safety rule:** perform reset and discard exercises only in a disposable practice repository. Never demonstrate destructive commands on a learner's real project.
 
 **Teach the decision process first**
 Before undoing anything, ask:
