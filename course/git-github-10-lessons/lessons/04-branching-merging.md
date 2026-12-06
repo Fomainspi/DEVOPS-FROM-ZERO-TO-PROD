@@ -100,7 +100,7 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 100 minutes. **Prerequisite:** a repository with at least one commit on `main`.
+**Estimated study time:** 100 minutes. **Prerequisite:** a repository with at least one commit on `main`.
 
 **Teach the mental model**
 A branch is a named reference to a commit. Creating a branch does not create an independent copy of every file. It gives the developer a separate line of development. When a commit is made while a branch is checked out, that branch reference advances to the new commit.
@@ -162,7 +162,7 @@ Expected: status no longer lists unmerged paths; the merge is completed. Dependi
 **Abort option**
 If the merge is still in progress and the learner wants to abandon it, `git merge --abort` attempts to return to the state before the merge. It is not a general undo command for arbitrary edits made outside the merge.
 
-**Instructor lab checkpoints**
+**Lab checkpoints**
 At each checkpoint ask learners to show current branch, status, and log graph. Learners must demonstrate a clean merge and one manually resolved conflict.
 
 **Troubleshooting**
