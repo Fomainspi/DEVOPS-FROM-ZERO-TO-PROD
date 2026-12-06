@@ -32,17 +32,6 @@ By the end of Day 5, you should be able to:
 - investigate a failed workflow;
 - complete a team-based collaboration exercise.
 
-### Suggested session plan
-
-| Activity | Time |
-|---|---:|
-| GitHub concepts and repository setup | 20 min |
-| Remote operations and authentication | 25 min |
-| Pull Requests, reviews and Issues | 25 min |
-| Actions and security | 20 min |
-| Team lab and review | 20 min |
-| **Total** | **110 min** |
-
 ## 2. What is a remote repository?
 
 A local repository lives on your computer. A remote repository is another copy of a Git repository available through a network, commonly hosted on GitHub.
