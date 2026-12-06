@@ -91,7 +91,7 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 90 minutes. **Prerequisite:** access to a GitHub repository. Project board features and branch protection options can vary by account plan and organization policy; demonstrate only controls visible in the training repository.
+**Estimated study time:** 90 minutes. **Prerequisite:** access to a GitHub repository. Project board features and branch protection options can vary by account plan and organization policy; demonstrate only controls visible in the training repository.
 
 **Teach issue quality**
 An issue is a record of work, not just a short title. A useful issue answers:
@@ -101,7 +101,7 @@ An issue is a record of work, not just a short title. A useful issue answers:
 - What conditions prove the work is complete?
 - Is there a screenshot, log, or reproduction step that helps?
 
-**Instructor demonstration — create an issue**
+**Worked example — create an issue**
 1. Open the repository's **Issues** tab.
 2. Choose **New issue**.
 3. Enter a specific title such as `Validate empty email address`.
