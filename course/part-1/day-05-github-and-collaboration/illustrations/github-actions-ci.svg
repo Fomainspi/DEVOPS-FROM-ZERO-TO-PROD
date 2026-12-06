@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<style>text{font-family:Arial,sans-serif;fill:#101828}.t{font-size:28px;font-weight:bold}.s{font-size:16px;fill:#475467}.b{font-size:17px;font-weight:bold}.f{font-size:13px;fill:#667085}</style>
+<rect width="1000" height="430" fill="white"/><text x="50" y="60" class="t">GitHub Actions — basic CI flow</text><text x="50" y="92" class="s">Repository events trigger automated jobs on hosted or self-hosted runners.</text>
+<g stroke="#667085" stroke-width="2"><rect x="50" y="170" width="190" height="100" rx="12" fill="#eff6ff"/><rect x="290" y="170" width="190" height="100" rx="12" fill="#f0fdf4"/><rect x="530" y="170" width="190" height="100" rx="12" fill="#fefce8"/><rect x="770" y="170" width="180" height="100" rx="12" fill="#f5f3ff"/></g>
+<g text-anchor="middle" class="b"><text x="145" y="210">Push / PR</text><text x="145" y="237" class="s">Repository event</text><text x="385" y="210">Workflow</text><text x="385" y="237" class="s">YAML definition</text><text x="625" y="210">Runner</text><text x="625" y="237" class="s">Executes steps</text><text x="860" y="210">Checks</text><text x="860" y="237" class="s">Pass / fail</text></g>
+<g stroke="#667085" stroke-width="3"><path d="M240 220 H280"/><path d="M480 220 H520"/><path d="M720 220 H760"/></g>
+<text x="50" y="335" class="s">Typical job steps: checkout → set up runtime → install dependencies → test / lint / build.</text><text x="50" y="390" class="f">FOMA — Foundation of Mastering Automation | foma.life</text></svg>
