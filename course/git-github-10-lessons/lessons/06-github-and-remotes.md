@@ -88,9 +88,9 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 100 minutes. **Prerequisite:** local repository and internet access. A GitHub account is needed for the publishing lab.
+**Estimated study time:** 100 minutes. **Prerequisite:** local repository and internet access. A GitHub account is needed for the publishing lab.
 
-**Before class**
+**Before you begin**
 - Ask learners to create or sign in to a GitHub account before the lesson. If they cannot, let them complete the local Git parts and pair with an authorized account holder for the remote exercise.
 - Do not ask learners to share passwords or personal access tokens with the trainer.
 - Explain that GitHub's web interface labels can change; focus on the function of each control.
@@ -98,7 +98,7 @@ https://foma.life
 **Explain local versus remote**
 A local repository is on the learner's computer. A remote is another repository address registered in local Git configuration. A remote name such as `origin` is only a nickname. The local and remote histories can differ until commits are transferred and integrated.
 
-**Instructor demonstration — create an empty remote**
+**Worked example — create an empty remote**
 1. On GitHub, choose **New repository**.
 2. Name it `foma-github-lab`.
 3. Select visibility deliberately: public means anyone can view; private restricts viewing to permitted users.
