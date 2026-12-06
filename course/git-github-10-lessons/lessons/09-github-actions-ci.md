@@ -70,7 +70,7 @@ Read the first meaningful error in the failing step. Check whether the event tri
 ## Security considerations
 Use minimal workflow permissions, review third-party actions according to your organization's policy, and store credentials in GitHub Actions secrets or an appropriate secret integration. Never print secrets in logs. Treat pull-request workflows from untrusted forks carefully, especially when workflows could access secrets or write permissions.
 
-## Instructor demonstration
+## Worked example
 Create the workflow, push it, and show the run in Actions. Introduce a deliberate syntax error in a test branch, observe the failed check, fix it, and push again.
 
 ## Hands-on lab
@@ -105,9 +105,8 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
-**Suggested duration:** 100 minutes. **Prerequisite:** GitHub repository, ability to push a branch, and basic YAML familiarity is helpful but not required.
 
 **Explain the automation vocabulary**
 - **Workflow:** the YAML-defined automation process.
