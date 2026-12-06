@@ -91,12 +91,12 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 100 minutes. **Prerequisite:** GitHub repository and basic remote commands from Lesson 6.
+**Estimated study time:** 100 minutes. **Prerequisite:** GitHub repository and basic remote commands from Lesson 6.
 
 **Clarify the workflow**
 A pull request is a proposal to merge changes from a source branch into a target branch. It is not itself a Git command. The source branch contains proposed work; the target branch is where the team proposes to integrate it. Reviewers inspect the diff and discuss the change before merge.
 
-**Instructor demonstration — branch to pull request**
+**Worked example — branch to pull request**
 In a clone of the class repository:
 ```bash
 git switch main
