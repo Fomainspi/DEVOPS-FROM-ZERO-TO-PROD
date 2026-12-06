@@ -49,7 +49,7 @@ git config --list --show-origin
 ```
 Use an email address you are comfortable associating with your commits.
 
-## Instructor demonstration
+## Worked example
 1. Ask learners how they currently back up code.
 2. Show manually named project copies and discuss the confusion.
 3. Explain recorded history and commits.
@@ -86,7 +86,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 90 minutes. This is a teaching recommendation, not a technical requirement.
 
