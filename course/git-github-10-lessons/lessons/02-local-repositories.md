@@ -88,3 +88,79 @@ Create a repository with four files. Stage exactly two files first, capture `git
 **William Foma — DevOps Trainer**  
 https://foma.life  
 #foma.life
+
+
+## Instructor preparation and lesson delivery
+
+**Suggested duration:** 90 minutes. **Prerequisite:** Lesson 1 and a working Git installation.
+
+**Prepare**
+- Use a new, empty practice folder. Do not use a real work repository for first-time exercises.
+- Confirm Git identity is configured. If not, complete the configuration from Lesson 1.
+- Explain that commands below are entered one at a time, in order. The learner should check the output after each group.
+
+**Explain the three areas carefully**
+- **Working tree:** the files visible in the project directory. Editing a file changes this area.
+- **Staging area / index:** the proposed snapshot for the next commit. Staging is selective; it allows a developer to include one file while leaving another out.
+- **Repository history:** the commits already recorded by Git.
+
+A file can be untracked, modified, staged, or committed. These terms describe its relationship to Git, not whether the file exists on disk.
+
+**Instructor demonstration — exact sequence**
+```bash
+mkdir foma-git-lab
+cd foma-git-lab
+git init
+git status
+```
+Explain the result: Git creates a repository in the current directory. The output usually says an empty repository was initialized and identifies its path. `git status` reports that there are no commits yet and no tracked changes.
+
+Now create files:
+```bash
+echo "# FOMA Git Lab" > README.md
+mkdir src
+echo 'print("Hello, Git")' > src/app.py
+git status
+```
+Explain:
+- `echo` writes the supplied text.
+- `>` creates or replaces the target file.
+- `mkdir src` creates a directory.
+- The status output should list `README.md` and `src/` as untracked items. Git reports an untracked directory rather than necessarily listing every file inside it.
+
+Stage one file:
+```bash
+git add README.md
+git status
+```
+Expected: `README.md` appears under “Changes to be committed”; `src/` remains untracked.
+
+Stage the Python file:
+```bash
+git add src/app.py
+git status
+```
+Expected: both files are staged. Explain that the staging area now contains the versions of the files as they existed when `git add` ran.
+
+**Important demonstration: edit after staging**
+```bash
+echo "Second line" >> README.md
+git status
+```
+Expected: Git can show `README.md` both staged and modified, because the staged snapshot and current working-tree content differ. Run `git add README.md` again to stage the newer content.
+
+**Lab verification**
+```bash
+git status
+git diff --cached
+```
+Expected: status lists the files staged for the next commit; cached diff shows the content that would be committed. No commit has been created yet.
+
+**Troubleshooting**
+- “not a git repository”: run `pwd` and `ls -la`; confirm `git init` was run in the intended directory.
+- “permission denied”: check folder ownership and permissions; do not solve it by running every Git command with `sudo`.
+- File not listed: check spelling, current directory, and whether a matching ignore rule exists.
+- `git status` says clean: the file may already be staged/committed, or the learner may be in a different directory. Check `pwd`.
+
+**Assessment**
+Ask learners to show a staged README and an unstaged change in another file at the same time. They must explain which content would enter the next commit and why.
