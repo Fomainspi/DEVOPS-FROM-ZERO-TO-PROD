@@ -90,7 +90,7 @@ Adapt the file to the project. Do not ignore files required to build or run the 
 - No credentials or private keys are committed.
 - Commit history is understandable and focused.
 
-## Instructor assessment rubric
+## Capstone assessment rubric
 
 | Area | Points |
 |---|---:|
@@ -126,19 +126,11 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and final capstone delivery
+## Capstone walkthrough and practical guidance
 
-**Suggested duration:** 120–150 minutes, or split across two class sessions. **Prerequisite:** Lessons 1–9.
 
 **Capstone scenario**
 A small team maintains documentation for an internal DevOps tool. The team must make improvements without allowing every contributor to commit directly to the shared `main` branch. Learners will simulate a professional collaboration workflow.
-
-**Before class**
-- Create a training repository and confirm learners have the access needed for their assigned roles.
-- Decide whether learners will work in one shared repository or forks. Do not assume all learners have write permission.
-- If branch protection or required reviews are unavailable on the account plan, enforce the review rule manually as a classroom procedure and explain the limitation.
-- Prepare three issues: improve installation guide, add troubleshooting guide, and document usage examples.
-- Ensure no real secrets or production credentials are used.
 
 **Role definitions**
 - Maintainer: owns repository settings, reviews proposed work, and merges approved pull requests.
@@ -202,7 +194,7 @@ Use the workflow from Lesson 9. The final repository should show a successful wo
 | Security and documentation | 10 | No secrets; useful .gitignore and documentation |
 | **Total** | **100** | |
 
-**Instructor debrief**
+**Project reflection**
 Ask each learner to narrate the complete path: issue → branch → file edit → staged diff → commit → push → pull request → review → automated check → merge. Ask what could go wrong at each stage and how they would detect it.
 
 **Individual final assessment**
@@ -219,4 +211,4 @@ Each learner, without copying another learner's terminal session, must:
 10. Explain what the course CI workflow validates and what it does not validate.
 
 **Course completion standard**
-A learner passes the practical course when they meet the instructor's announced passing threshold and can independently complete the core workflow. The instructor should set the threshold before assessment; this course does not assume a particular institutional grading policy.
+A learner passes the practical course when they meet the published passing threshold and can independently complete the core workflow. The passing threshold should be published before assessment; this course does not assume a particular institutional grading policy.
