@@ -53,7 +53,7 @@ git push
 - `pull` fetches and integrates changes into the current branch (commonly by merge, depending on configuration).
 - `push` sends local commits to a remote.
 
-## Instructor demonstration
+## Worked example
 Create a GitHub repository, push a local project, edit README in the web interface, then fetch and pull locally. Explain download versus integration.
 
 ## Hands-on lab
@@ -86,7 +86,7 @@ https://foma.life
 #foma.life
 
 
-## Instructor preparation and lesson delivery
+## Additional explanations and worked examples
 
 **Suggested duration:** 100 minutes. **Prerequisite:** local repository and internet access. A GitHub account is needed for the publishing lab.
 
