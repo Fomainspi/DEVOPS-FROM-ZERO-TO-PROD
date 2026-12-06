@@ -51,7 +51,6 @@ GitHub provides a place for a team to share commits, branches and releases. It a
 
 ### Illustration: local and remote repositories
 
-\`\`\`text
             GITHUB
        Remote Repository
           /    |    \\\\
@@ -60,7 +59,6 @@ GitHub provides a place for a team to share commits, branches and releases. It a
      Dev A   Dev B   Dev C
      Local   Local   Local
      Repo    Repo    Repo
-\`\`\`
 
 Each developer can commit locally. The team synchronizes changes with the remote repository.
 
@@ -100,7 +98,6 @@ A GitHub repository typically contains:
 
 Create a local project:
 
-\`\`\`
 mkdir foma-github-lab
 cd foma-github-lab
 git init
@@ -108,21 +105,16 @@ git branch -M main
 echo "# FOMA GitHub Lab" > README.md
 git add README.md
 git commit -m "docs: add initial README"
-\`\`\`
 
 Add the GitHub repository as a remote:
 
-\`\`\`
 git remote add origin https://github.com/USERNAME/foma-github-lab.git
-\`\`\`
 
 Replace USERNAME with your GitHub username.
 
 Inspect remote configuration:
 
-\`\`\`
 git remote -v
-\`\`\`
 
 ### What is origin?
 
@@ -132,9 +124,7 @@ The remote URL tells Git where the remote repository is located.
 
 Push the local main branch:
 
-\`\`\`
 git push -u origin main
-\`\`\`
 
 The -u option sets the upstream relationship so later pushes and pulls can usually omit the remote and branch arguments.
 
@@ -146,9 +136,7 @@ GitHub must verify that you are allowed to access a repository.
 
 An HTTPS remote looks like:
 
-\`\`\`text
 https://github.com/USERNAME/REPOSITORY.git
-\`\`\`
 
 For Git operations over HTTPS, GitHub does not accept your normal GitHub account password. Use a supported credential flow, such as Git Credential Manager/browser sign-in, or a personal access token where appropriate.
 
@@ -158,9 +146,7 @@ Never paste a token into a public issue, commit, README or shell command that ma
 
 An SSH remote looks like:
 
-\`\`\`text
 git@github.com:USERNAME/REPOSITORY.git
-\`\`\`
 
 SSH uses a key pair:
 
@@ -169,37 +155,27 @@ SSH uses a key pair:
 
 Generate an Ed25519 key:
 
-\`\`\`
 ssh-keygen -t ed25519 -C "student@example.com"
-\`\`\`
 
 Start the SSH agent and add the key (commands may differ by operating system):
 
-\`\`\`
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
-\`\`\`
 
 Display the public key so you can add it to GitHub:
 
-\`\`\`
 cat ~/.ssh/id_ed25519.pub
-\`\`\`
 
 Add the public key in GitHub account settings under SSH and GPG keys. Never upload or share the private key.
 
 Test the connection:
 
-\`\`\`
 ssh -T git@github.com
-\`\`\`
 
 Change a repository's remote URL if needed:
 
-\`\`\`
 git remote set-url origin git@github.com:USERNAME/foma-github-lab.git
 git remote -v
-\`\`\`
 
 ## 6. Clone, fetch, pull and push
 
@@ -209,25 +185,19 @@ These four operations are essential for daily collaboration.
 
 Clone creates a local copy of a remote repository and its history:
 
-\`\`\`
 git clone https://github.com/USERNAME/foma-github-lab.git
 cd foma-github-lab
-\`\`\`
 
 ### Fetch
 
 Fetch downloads new remote objects and updates remote-tracking references. It does not automatically merge those changes into your current branch.
 
-\`\`\`
 git fetch origin
-\`\`\`
 
 Inspect remote branches:
 
-\`\`\`
 git branch --all
 git log --oneline --graph --decorate --all
-\`\`\`
 
 ### Pull
 
@@ -235,9 +205,7 @@ Pull fetches and integrates remote changes into the current branch. The integrat
 
 A cautious fast-forward-only example:
 
-\`\`\`
 git pull --ff-only origin main
-\`\`\`
 
 If local and remote histories have diverged, this command stops instead of creating a merge commit. Inspect the history and decide on an integration strategy.
 
@@ -245,13 +213,10 @@ If local and remote histories have diverged, this command stops instead of creat
 
 Push sends local commits to the remote:
 
-\`\`\`
 git push origin main
-\`\`\`
 
 ### Illustration
 
-\`\`\`text
 LOCAL REPOSITORY                   GITHUB
        |                              |
        |---------- git push --------->|
@@ -259,7 +224,6 @@ LOCAL REPOSITORY                   GITHUB
        |<--------- git fetch ---------|
        |                              |
        |<------ git pull / integrate -|
-\`\`\`
 
 | Command | Main purpose |
 |---|---|
@@ -281,50 +245,38 @@ These references can differ.
 
 Inspect:
 
-\`\`\`
 git branch -vv
 git branch --all
-\`\`\`
 
 When you run:
 
-\`\`\`
 git push -u origin main
-\`\`\`
 
 Git sets the upstream relationship for the local branch.
 
 After this, the following may be sufficient:
 
-\`\`\`
 git push
 git pull
-\`\`\`
 
 ## 8. Push a feature branch
 
 Use a feature branch rather than making every change directly on main.
 
-\`\`\`
 git switch main
 git pull --ff-only origin main
 git switch -c feature/health-check
-\`\`\`
 
 Make a change:
 
-\`\`\`
 mkdir -p docs
 echo "Health check endpoint: GET /health" > docs/health-check.md
 git add docs/health-check.md
 git commit -m "docs: add health-check documentation"
-\`\`\`
 
 Push the branch:
 
-\`\`\`
 git push -u origin feature/health-check
-\`\`\`
 
 The branch is now available on GitHub.
 
@@ -336,7 +288,6 @@ A PR gives the team a place to inspect a diff, discuss the design, request chang
 
 ### PR workflow illustration
 
-\`\`\`text
            TASK / ISSUE
                 |
                 v
@@ -366,7 +317,6 @@ A PR gives the team a place to inspect a diff, discuss the design, request chang
           |
           v
          MAIN
-\`\`\`
 
 ### Create a Pull Request
 
@@ -383,7 +333,6 @@ After pushing your feature branch:
 
 ### Example PR description
 
-\`\`\`markdown
 ## Summary
 Adds documentation for the application health endpoint.
 
@@ -401,7 +350,6 @@ Documentation-only change.
 - [x] Changes are focused
 - [x] No credentials added
 - [x] Documentation reviewed
-\`\`\`
 
 A good PR explains what changed, why it changed, how it was tested and what risks or operational considerations exist.
 
@@ -426,11 +374,9 @@ Good review feedback is specific and respectful.
 
 Example:
 
-\`\`\`text
 Could we validate this input before using it?
 That would prevent unexpected values from reaching
 the application command.
-\`\`\`
 
 Avoid personal criticism. Review the code and its behavior, not the person.
 
@@ -456,7 +402,6 @@ Issues track work such as:
 
 A useful issue includes:
 
-\`\`\`text
 Title: Login endpoint returns an error
 
 Problem:
@@ -474,7 +419,6 @@ Acceptance criteria:
 - Valid credentials are accepted.
 - Invalid credentials return a clear error.
 - Automated tests cover both cases.
-\`\`\`
 
 ### GitHub Projects
 
@@ -482,14 +426,12 @@ Projects help teams organize and track work.
 
 A simple Kanban board:
 
-\`\`\`text
 +----------+-------------+--------+------+
 | TO DO    | IN PROGRESS | REVIEW | DONE |
 +----------+-------------+--------+------+
 | Login    | About page  | API    | Setup|
 | Tests    | Contact     |        |      |
 +----------+-------------+--------+------+
-\`\`\`
 
 Keep tasks small, measurable and connected to the work they describe.
 
@@ -524,7 +466,6 @@ Common CI tasks include:
 
 ### CI illustration
 
-\`\`\`text
        PUSH / PULL REQUEST
                 |
                 v
@@ -546,11 +487,9 @@ Common CI tasks include:
            v         v
        Continue    Investigate
                    and fix
-\`\`\`
 
 ### Create a small Python example project
 
-\`\`\`
 mkdir foma-actions-lab
 cd foma-actions-lab
 git init
@@ -571,17 +510,13 @@ EOF
 cat > requirements.txt <<'EOF'
 pytest
 EOF
-\`\`\`
 
 Create the workflow directory:
 
-\`\`\`
 mkdir -p .github/workflows
-\`\`\`
 
 Create .github/workflows/ci.yml:
 
-\`\`\`yaml
 name: Python CI
 
 on:
@@ -610,7 +545,6 @@ jobs:
 
       - name: Run tests
         run: pytest -q
-\`\`\`
 
 Commit and push this project to a GitHub repository. The workflow runs on pushes to main and on Pull Requests targeting main.
 
@@ -656,7 +590,6 @@ Use repository/environment secrets or an approved external secret manager for CI
 
 ### .gitignore example
 
-\`\`\`gitignore
 .env
 .env.*
 !.env.example
@@ -667,7 +600,6 @@ node_modules/
 .terraform/
 *.tfstate
 *.tfstate.*
-\`\`\`
 
 Remember: .gitignore only prevents matching untracked files from being added by normal Git workflows. It does not erase an already committed file or secret from history.
 
@@ -688,24 +620,20 @@ Use the minimum permissions needed by an Actions workflow. For example, a workfl
 
 Use focused branches:
 
-\`\`\`text
 main
  ├── feature/login
  ├── feature/health-check
  ├── fix/api-timeout
  └── docs/deployment-guide
-\`\`\`
 
 Use consistent commit messages:
 
-\`\`\`text
 feat: add health endpoint
 fix: handle missing configuration
 docs: update deployment guide
 test: add API health checks
 ci: add Python test workflow
 refactor: simplify deployment script
-\`\`\`
 
 Keep Pull Requests small and understandable. Communicate breaking changes and operational risks. Keep the main branch in a known-good state through review and automated checks.
 
@@ -729,7 +657,6 @@ For a small class, the reviewer can be the team leader.
 
 ### Project structure
 
-\`\`\`text
 company-website/
 ├── README.md
 ├── index.html
@@ -740,7 +667,6 @@ company-website/
 └── .github/
     └── workflows/
         └── ci.yml
-\`\`\`
 
 ### Team workflow
 
@@ -781,15 +707,11 @@ The team should have a GitHub repository containing all pages, reviewable Pull R
 
 Inspect the remote URL:
 
-\`\`\`
 git remote -v
-\`\`\`
 
 For SSH:
 
-\`\`\`
 ssh -T git@github.com
-\`\`\`
 
 Check that the correct account, SSH key or HTTPS credential is being used.
 
@@ -804,15 +726,11 @@ Check:
 
 ### Remote already exists
 
-\`\`\`
 git remote -v
-\`\`\`
 
 Update the URL if required:
 
-\`\`\`
 git remote set-url origin NEW_REMOTE_URL
-\`\`\`
 
 ### Push rejected: non-fast-forward
 
@@ -820,18 +738,14 @@ This means the remote branch contains commits not included in your local branch.
 
 First inspect:
 
-\`\`\`
 git fetch origin
 git log --oneline --graph --decorate --all
-\`\`\`
 
 Then integrate the remote changes using an agreed strategy.
 
 For example, when appropriate for the branch:
 
-\`\`\`
 git pull --rebase origin main
-\`\`\`
 
 Resolve any conflicts, test, and push again.
 
