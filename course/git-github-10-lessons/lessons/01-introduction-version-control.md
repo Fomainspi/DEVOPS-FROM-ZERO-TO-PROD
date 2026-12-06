@@ -88,15 +88,15 @@ https://foma.life
 
 ## Additional explanations and worked examples
 
-**Suggested duration:** 90 minutes. This is a teaching recommendation, not a technical requirement.
+**Estimated study time:** 90 minutes. This is a teaching recommendation, not a technical requirement.
 
-**Before class**
+**Before you begin**
 - Confirm every learner can open a terminal. On Windows, Git Bash is suitable; on Linux, use the system terminal; on macOS, use Terminal.
-- Ask learners to identify their operating system. Do not assume all commands for installing software are identical.
+- Identify your operating system before choosing installation instructions. Do not assume all commands for installing software are identical.
 - Explain that this lesson uses Git locally. A GitHub account is not required for the first exercises.
-- Write the terms *version*, *change*, *history*, *repository*, and *commit* where learners can refer to them.
+- Make sure you understand the terms *version*, *change*, *history*, *repository*, and *commit* before continuing.
 
-**Teaching sequence**
+**How to approach this lesson**
 1. Start with a concrete example: a website has a working homepage. A developer edits it and accidentally removes a navigation link.
 2. Ask how the developer could identify the previous content if there were no saved history.
 3. Explain that a normal file save replaces the previous file contents; version control records a sequence of project states.
@@ -124,10 +124,10 @@ Each learner must:
 
 Expected: Git prints a version; the two identity queries print the configured values; the default-branch query prints `main` if the global setting was applied. If a learner has a different pre-existing configuration, inspect it rather than assuming the command failed.
 
-**Instructor questions**
+**Self-check questions**
 - If you edit and save a file twice, can a normal editor necessarily show the earlier version? No, not unless another history or backup mechanism exists.
 - Can Git create a commit without a GitHub account? Yes.
 - Does setting a Git author email authenticate you to GitHub? No.
 
 **Exit ticket**
-Ask each learner to write two sentences: one defining Git and one explaining what GitHub adds. Do not accept “Git and GitHub are the same thing” as a correct answer.
+Write two sentences: one defining Git and one explaining what GitHub adds. Your explanation should make clear that Git and GitHub are not the same thing.
